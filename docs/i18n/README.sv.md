@@ -213,7 +213,7 @@ Nej. TeamSpeak lämnar inte ut kanallösenord till plugin, så du ombeds ange et
 Nej. Inställningar, chattloggen, personerna du har sett och säkerhetskopiorna av kanaler är filer på din dator, i `%APPDATA%\TS3Client\doa-plugin`. Utförlig information finns i [PRIVACY.md](../../PRIVACY.md).
 
 **Säger det till när det finns en ny version?**
-Ja, i chatten. Du kan stänga av det under **DOA Plugin › Allmänna alternativ › Nya versioner**.
+Ja. Det visar vad som är nytt och installerar själv den nya versionen om du vill. Du kan stänga av det under **DOA Plugin › Allmänna alternativ › Nya versioner**.
 
 **Hur tar jag bort pluginet?**
 I TeamSpeak under **Tools › Options › Addons**. Dina data ligger kvar i mappen ovan tills du tar bort dem.
@@ -246,7 +246,7 @@ Det första byggkommandot kör testerna, det andra lägger installationspaketet 
 
 ## Licens
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Fri programvara under licensen [GPL-3.0-only](../../LICENSE), helt utan garanti. Bibliotekens licenser: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

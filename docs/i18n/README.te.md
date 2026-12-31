@@ -213,7 +213,7 @@
 పంపదు. సెట్టింగ్‌లు, చాట్ లాగ్, మీరు చూసిన వ్యక్తులు, ఛానెల్ బ్యాకప్‌లు అన్నీ మీ కంప్యూటర్‌లో `%APPDATA%\TS3Client\doa-plugin` లోని ఫైల్‌లు. వివరమైన సమాచారం కోసం [PRIVACY.md](../../PRIVACY.md) చూడండి.
 
 **కొత్త వెర్షన్‌ల గురించి ఇది నాకు చెబుతుందా?**
-అవును, చాట్‌లో. దీన్ని **DOA Plugin › సాధారణ ఎంపికలు › కొత్త వెర్షన్‌లు** లో ఆఫ్ చేయవచ్చు.
+అవును. కొత్తగా ఏముందో చూపిస్తుంది, మీరు కోరుకుంటే కొత్త వెర్షన్‌ను తనే ఇన్‌స్టాల్ చేస్తుంది. దీన్ని **DOA Plugin › సాధారణ ఎంపికలు › కొత్త వెర్షన్‌లు** లో ఆఫ్ చేయవచ్చు.
 
 **దీన్ని ఎలా తీసివేయాలి?**
 TeamSpeak లో **Tools › Options › Addons** వద్ద తీసివేయవచ్చు. మీరు తొలగించే వరకు మీ డేటా పై ఫోల్డర్‌లోనే ఉంటుంది.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## లైసెన్స్
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) లైసెన్స్ కింద స్వేచ్ఛా సాఫ్ట్‌వేర్, ఎలాంటి వారంటీ లేదు. లైబ్రరీల లైసెన్స్‌లు: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

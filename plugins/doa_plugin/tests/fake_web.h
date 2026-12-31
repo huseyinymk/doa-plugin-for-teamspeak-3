@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -21,7 +21,9 @@
 #include "logic/project_link.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QHash>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTcpServer>
@@ -78,6 +80,33 @@ struct FakeGitHub : FakeWeb {
         return "HTTP/1.1 " + status + "\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n" + body;
     }
     QByteArray body, status;
+};
+
+// GitHub's answer about a release with a package; `change` replaces fields of the package.
+inline QByteArray releaseAnswer(const QString& version, const QByteArray& package, const QString& notes = QString(), const QJsonObject& change = {})
+{
+    QJsonObject o{{"name", QStringLiteral("doa_plugin-%1.ts3_plugin").arg(version)},
+                  {"size", package.size()},
+                  {"digest", QStringLiteral("sha256:") + QString::fromLatin1(QCryptographicHash::hash(package, QCryptographicHash::Sha256).toHex())},
+                  {"browser_download_url", QStringLiteral("https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/download/v%1/doa_plugin-%1.ts3_plugin").arg(version)}};
+    for (auto i = change.begin(); i != change.end(); ++i)
+        o[i.key()] = i.value();
+    const QJsonObject other{{"name", "symbols.zip"}, {"size", 5}, {"digest", o["digest"]}, {"browser_download_url", "https://github.com/x"}};
+    return QJsonDocument(QJsonObject{{"tag_name", "v" + version}, {"body", notes}, {"assets", QJsonArray{other, o}}}).toJson();
+}
+
+// GitHub with that release and its package.
+struct FakeRelease : FakeGitHub {
+    explicit FakeRelease(const QString& version, QByteArray package = "the new plugin", const QString& notes = QStringLiteral("### Added\n\n- Something [new](https://example.org/new)"))
+        : FakeGitHub(releaseAnswer(version, package, notes)), release(body), package(std::move(package))
+    {
+    }
+    QByteArray answer(const QByteArray& path) override
+    {
+        body = path == "/latest" ? release : package;
+        return FakeGitHub::answer(path);
+    }
+    QByteArray release, package;
 };
 
 // Answers like yamakoglu.com/r/: 302 to the address of that name, 404 without one.

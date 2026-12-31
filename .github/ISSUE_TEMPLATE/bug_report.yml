@@ -1,5 +1,5 @@
 # DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of DOA Plugin for TeamSpeak 3.
 #
@@ -40,7 +40,7 @@ body:
     attributes:
       label: DOA Plugin version
       description: DOA Plugin › General Options, under About.
-      placeholder: e.g. 1.0.0
+      placeholder: e.g. 1.0.1
     validations:
       required: true
 

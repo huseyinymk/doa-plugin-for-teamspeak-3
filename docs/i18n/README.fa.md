@@ -215,7 +215,7 @@
 نه. تنظیمات، گزارش گفتگو، افرادی که دیده‌اید و پشتیبان کانال‌ها فایل‌هایی روی رایانهٔ شما هستند، در پوشهٔ <code dir="ltr">%APPDATA%\TS3Client\doa-plugin</code>. برای اطلاعات بیشتر، [PRIVACY.md](../../PRIVACY.md) را ببینید.
 
 **آیا نسخه‌های جدید را به من خبر می‌دهد؟**
-بله، در گفتگو. می‌توانید این کار را در **DOA Plugin › گزینه‌های عمومی › نسخه‌های جدید** خاموش کنید.
+بله. تازه‌های نسخهٔ جدید را به شما نشان می‌دهد و اگر بخواهید، خودش آن را نصب می‌کند. می‌توانید این کار را در **DOA Plugin › گزینه‌های عمومی › نسخه‌های جدید** خاموش کنید.
 
 **چطور افزونه را حذف کنم؟**
 در TeamSpeak از مسیر **Tools › Options › Addons**. داده‌هایتان در پوشهٔ بالا می‌مانند تا وقتی که خودتان آن را حذف کنید.
@@ -252,7 +252,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## پروانه
 
-&rlm;Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+&rlm;Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 نرم‌افزار آزاد زیر پروانهٔ [GPL-3.0-only](../../LICENSE)، بدون هیچ ضمانتی. پروانه‌های کتابخانه‌ها: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

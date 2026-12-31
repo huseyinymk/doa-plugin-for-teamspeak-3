@@ -1,5 +1,5 @@
 # DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of DOA Plugin for TeamSpeak 3.
 #
@@ -16,7 +16,7 @@
 # along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
 #
 # SPDX-License-Identifier: GPL-3.0-only
-set(DOA_VERSION 1.0.0)
+set(DOA_VERSION 1.0.1)
 
 # --- The plugin DLL: only the exports, the real code is in doa_core ---
 add_ts3_plugin(doa_plugin

@@ -213,7 +213,7 @@
 ไม่ส่ง การตั้งค่า บันทึกแชต คนที่คุณเคยเห็น และข้อมูลสำรองของช่อง เป็นไฟล์ในคอมพิวเตอร์ของคุณ อยู่ที่ `%APPDATA%\TS3Client\doa-plugin` ดูข้อมูลโดยละเอียดได้ที่ [PRIVACY.md](../../PRIVACY.md)
 
 **ปลั๊กอินแจ้งเมื่อมีเวอร์ชันใหม่ไหม**
-แจ้งในแชต คุณปิดได้ที่ **DOA Plugin › ตัวเลือกทั่วไป › เวอร์ชันใหม่**
+บอก โดยจะแสดงให้เห็นว่ามีอะไรใหม่ และติดตั้งเวอร์ชันใหม่ให้เองถ้าคุณต้องการ คุณปิดได้ที่ **DOA Plugin › ตัวเลือกทั่วไป › เวอร์ชันใหม่**
 
 **ลบปลั๊กอินอย่างไร?**
 ลบได้ใน TeamSpeak ที่ **Tools › Options › Addons** ข้อมูลของคุณจะยังอยู่ในโฟลเดอร์ข้างต้นจนกว่าคุณจะลบเอง
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## สัญญาอนุญาต
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 ซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต [GPL-3.0-only](../../LICENSE) โดยไม่มีการรับประกันใด ๆ สัญญาอนุญาตของไลบรารี: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

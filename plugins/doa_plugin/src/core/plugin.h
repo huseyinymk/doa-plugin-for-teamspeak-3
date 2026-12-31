@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -58,7 +58,6 @@ QString dataDirFor(const QString& configPath, const QStringList& arguments);
 // "[DOA Plugin] text" in the current chat tab (no-op without TeamSpeak).
 void printToTab(const QString& text);
 void printToTab(uint64 sch, const QString& text);  // to a specific server tab
-void printLinkToTab(const QString& text, const QString& url);  // one of DOA's own addresses, clickable
 // While a DOA theme is on, DOA's chat lines use the theme's text color ("" = TeamSpeak's default).
 void setChatTextColor(const QString& color);
 

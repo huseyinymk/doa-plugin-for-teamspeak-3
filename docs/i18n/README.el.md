@@ -213,7 +213,7 @@
 Όχι. Οι ρυθμίσεις, το αρχείο συνομιλίας, οι χρήστες που έχετε δει και τα αντίγραφα ασφαλείας των καναλιών είναι αρχεία στον υπολογιστή σας, στον φάκελο `%APPDATA%\TS3Client\doa-plugin`. Για αναλυτικές πληροφορίες, δείτε το [PRIVACY.md](../../PRIVACY.md).
 
 **Με ενημερώνει για νέες εκδόσεις;**
-Ναι, στη συνομιλία. Μπορείτε να το απενεργοποιήσετε στο **DOA Plugin › Γενικές επιλογές › Νέες εκδόσεις**.
+Ναι. Σας δείχνει τι νέο υπάρχει και, αν θέλετε, εγκαθιστά μόνο του τη νέα έκδοση. Μπορείτε να το απενεργοποιήσετε στο **DOA Plugin › Γενικές επιλογές › Νέες εκδόσεις**.
 
 **Πώς το αφαιρώ;**
 Στο TeamSpeak, από το **Tools › Options › Addons**. Τα δεδομένα σας μένουν στον παραπάνω φάκελο μέχρι να τον διαγράψετε.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## Άδεια χρήσης
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Ελεύθερο λογισμικό με την άδεια [GPL-3.0-only](../../LICENSE), χωρίς καμία εγγύηση. Άδειες των βιβλιοθηκών: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

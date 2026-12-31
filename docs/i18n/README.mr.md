@@ -213,7 +213,7 @@
 नाही. सेटिंग्ज, चॅट लॉग, तुम्ही पाहिलेले लोक आणि चॅनेलचे बॅकअप या तुमच्या संगणकावरील `%APPDATA%\TS3Client\doa-plugin` मधील फाइल आहेत. सविस्तर माहितीसाठी [PRIVACY.md](../../PRIVACY.md) पाहा.
 
 **ते मला नवीन आवृत्त्यांबद्दल सांगते का?**
-होय, चॅटमध्ये. तुम्ही हे **DOA Plugin › सामान्य पर्याय › नवीन आवृत्त्या** येथे बंद करू शकता.
+होय. नवीन काय आहे ते तुम्हाला दाखवते आणि तुम्हाला हवे असल्यास नवीन आवृत्ती स्वतःच इन्स्टॉल करते. तुम्ही हे **DOA Plugin › सामान्य पर्याय › नवीन आवृत्त्या** येथे बंद करू शकता.
 
 **हे प्लगइन कसे काढू?**
 TeamSpeak मध्ये **Tools › Options › Addons** येथे. तुम्ही हटवेपर्यंत तुमचा डेटा वर सांगितलेल्या फोल्डरमध्ये राहतो.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## परवाना
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) परवान्याअंतर्गत मुक्त सॉफ्टवेअर, कोणत्याही हमीशिवाय. लायब्ररींचे परवाने: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

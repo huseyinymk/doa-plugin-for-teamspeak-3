@@ -213,7 +213,7 @@
 아니요. 설정, 채팅 기록, 지금까지 본 사람들, 채널 백업은 내 컴퓨터의 `%APPDATA%\TS3Client\doa-plugin`에 파일로 저장됩니다. 자세한 내용은 [PRIVACY.md](../../PRIVACY.md)를 참고하세요.
 
 **새 버전이 나오면 알려 주나요?**
-네, 채팅으로 알려 줍니다. 이 기능은 **DOA Plugin › 일반 옵션 › 새 버전**에서 끌 수 있습니다.
+네. 새로운 점을 보여 주고, 원하면 새 버전을 직접 설치해 줍니다. 이 기능은 **DOA Plugin › 일반 옵션 › 새 버전**에서 끌 수 있습니다.
 
 **어떻게 제거하나요?**
 TeamSpeak의 **Tools › Options › Addons**에서 제거하세요. 데이터는 직접 삭제할 때까지 위 폴더에 남아 있습니다.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## 라이선스
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) 라이선스를 따르는 자유 소프트웨어이며, 어떤 보증도 없습니다. 라이브러리 라이선스: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

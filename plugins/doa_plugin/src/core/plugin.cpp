@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -188,11 +188,9 @@ void postToRuntime(std::function<void()> fn)
 namespace {
 QString g_chatTextColor;  // "#rrggbb" while a DOA theme is on (TeamSpeak prints plugin lines in dark blue)
 
-QByteArray pluginLine(const QString& text, const QString& url = QString())
+QByteArray pluginLine(const QString& text)
 {
-    QString line = QStringLiteral("[b][DOA Plugin][/b] ") + withoutTags(text);  // names of others may hold BBCode
-    if (!url.isEmpty())
-        line += QStringLiteral(" [url]%1[/url]").arg(url);
+    const QString line = QStringLiteral("[b][DOA Plugin][/b] ") + withoutTags(text);  // names of others may hold BBCode
     return (g_chatTextColor.isEmpty() ? line : QStringLiteral("[color=%1]%2[/color]").arg(g_chatTextColor, line)).toUtf8();
 }
 }  // namespace
@@ -204,12 +202,6 @@ void printToTab(const QString& text)
     if (!g_funcs.printMessageToCurrentTab)
         return;
     g_funcs.printMessageToCurrentTab(pluginLine(text).constData());
-}
-
-void printLinkToTab(const QString& text, const QString& url)
-{
-    if (g_funcs.printMessageToCurrentTab)
-        g_funcs.printMessageToCurrentTab(pluginLine(text, url).constData());
 }
 
 void printToTab(uint64 sch, const QString& text)

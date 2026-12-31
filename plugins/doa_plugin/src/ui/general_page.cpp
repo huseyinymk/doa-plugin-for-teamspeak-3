@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -42,6 +42,7 @@
 #include "plugin_info.h"
 #include "ui/dialogs.h"
 #include "ui/logo.h"
+#include "ui/update_window.h"
 #include <QPushButton>
 #include <QSpinBox>
 #include <QStandardPaths>
@@ -152,28 +153,29 @@ GeneralPage::GeneralPage(QWidget* parent) : SettingsPage(parent)
     auto* updateBox = new QGroupBox(i18n("New versions"), this);
     updateCheck_ = new QCheckBox(i18n("Look for a new version once a day"), updateBox);
     updateCheck_->setObjectName(QStringLiteral("updateCheck"));
-    updateCheck_->setToolTip(i18n("DOA Plugin asks GitHub for the number of the newest version and tells you in the chat when there is a newer one. "
-                                  "It sends only its own name and version, and downloads nothing. "
-                                  "Before that it asks yamakoglu.com, the developer's website, where to look."));
+    updateCheck_->setToolTip(i18n("DOA Plugin asks GitHub for the newest version and shows you what is new in it. It sends only its own name and version. "
+                                  "Before that it asks yamakoglu.com, the developer's website, where to look. "
+                                  "A new version is downloaded and installed only when you say so."));
     auto* checkNow = new QPushButton(i18n("Check Now"), updateBox);
     checkNow->setObjectName(QStringLiteral("checkNow"));
     auto* answer = new QLabel(updateBox);
     answer->setObjectName(QStringLiteral("updateAnswer"));
-    answer->setTextFormat(Qt::RichText);
+    answer->setTextFormat(Qt::PlainText);
     answer->setWordWrap(true);
-    answer->setOpenExternalLinks(true);
     connect(checkNow, &QPushButton::clicked, this, [this, checkNow, answer] {
         checkNow->setEnabled(false);
         answer->setText(i18n("Checking…"));
         findLink(this, this, updatesLink(), LinkAsked::ByUser, [this, checkNow, answer](const QString& address, bool) {
             askNewestVersion(this, address, [checkNow, answer](const NewestVersion& newest) {
                 checkNow->setEnabled(true);
-                if (newest.version.isEmpty())
-                    answer->setText(i18n("Could not check for a new version: %1").arg(newest.error).toHtmlEscaped());
-                else if (isNewerVersion(newest.version, QStringLiteral(PLUGIN_VERSION)))
-                    answer->setText(QStringLiteral("%1 <a href=\"%2\">%2</a>").arg(i18n("DOA Plugin %1 is available:").arg(newest.version), newest.page.toHtmlEscaped()));
-                else
+                if (newest.version.isEmpty()) {
+                    answer->setText(i18n("Could not check for a new version: %1").arg(newest.error));
+                } else if (isNewerVersion(newest.version, QStringLiteral(PLUGIN_VERSION))) {
+                    answer->setText(i18n("DOA Plugin %1 is available. You have version %2.").arg(newest.version, QStringLiteral(PLUGIN_VERSION)));
+                    showUpdateWindow(newest, true);
+                } else {
                     answer->setText(i18n("DOA Plugin %1 is the newest version.").arg(QStringLiteral(PLUGIN_VERSION)));
+                }
             });
         });
     });
@@ -188,7 +190,7 @@ GeneralPage::GeneralPage(QWidget* parent) : SettingsPage(parent)
     auto* logo = new QLabel(aboutBox);
     logo->setPixmap(logoPixmap(fontMetrics().height() * 3));
     auto* about = new QLabel(i18n("<b>DOA Plugin for TeamSpeak 3 v%1</b><br>"
-                                  "Copyright (C) 2026 %2<br>"
+                                  "Copyright (C) 2026, 2027 %2<br>"
                                   "Licensed under <a href=\"%3\">GNU GPL 3.0</a>")
                                  .arg(QStringLiteral(PLUGIN_VERSION), QString::fromUtf8("Hüseyin Yamakoğlu"), QStringLiteral("https://www.gnu.org/licenses/gpl-3.0.html")),
                              aboutBox);

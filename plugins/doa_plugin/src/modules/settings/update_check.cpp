@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -21,13 +21,13 @@
 #include "core/crash_guard.h"
 #include "core/general_settings.h"
 #include "core/logger.h"
-#include "core/server_state.h"
 #include "core/settings_store.h"
-#include "logic/i18n.h"
-#include "logic/new_version.h"
+#include "core/web_request.h"
 #include "modules/settings/moved_links.h"
+#include "modules/settings/update_install.h"
 #include "plugin_info.h"
 #include "ui/settings_window.h"
+#include "ui/update_window.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -49,12 +49,10 @@ void askNewestVersion(QObject* owner, const QString& address, std::function<void
     auto* manager = new QNetworkAccessManager(owner);
     // Test seam: the unit tests and the dev testkit answer themselves
     const QVariant test = qApp->property("doa_updates_url");
-    QNetworkRequest request(QUrl(test.isValid() ? test.toString() : address));
+    QNetworkRequest request = webRequest(QUrl(test.isValid() ? test.toString() : address));
     request.setTransferTimeout(kTimeoutMs);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
-    request.setRawHeader("User-Agent", "DOA-Plugin/" PLUGIN_VERSION);  // GitHub refuses a question without one
     request.setRawHeader("Accept", "application/vnd.github+json");
-    request.setRawHeader("Accept-Language", "en");  // Qt would send the language of Windows
     QNetworkReply* reply = manager->get(request);
     QObject::connect(reply, &QNetworkReply::readyRead, reply, [reply] {
         if (reply->bytesAvailable() > kAnswerMax)
@@ -64,16 +62,28 @@ void askNewestVersion(QObject* owner, const QString& address, std::function<void
         manager->deleteLater();  // with the reply
         CrashGuard::run(nullptr, "update check", [&] {
             if (reply->error() != QNetworkReply::NoError)
-                return done({QString(), QString(), reply->errorString()});
+                return done({QString(), QString(), reply->errorString(), QString(), {}});
             const QByteArray said = reply->readAll();
             const QString version = newestVersion(said);
-            done({version, downloadPage(address, said), version.isEmpty() ? QStringLiteral("the answer names no version") : QString()});
+            done({version, downloadPage(address, said), version.isEmpty() ? QStringLiteral("the answer names no version") : QString(), releaseNotes(said), releasePackage(address, said)});
         });
     });
 }
 
+void rememberAboutUpdates(const QString& key, const QJsonValue& value)
+{
+    SettingsStore& store = Plugin::instance().settings();
+    QJsonObject global = store.global();
+    QJsonObject updates = global.value(QStringLiteral("updates")).toObject();
+    updates[key] = value;
+    global[QStringLiteral("updates")] = updates;
+    store.setGlobal(global);
+    store.save();
+}
+
 void UpdateCheckModule::init()
 {
+    removeOldPlugin(installTarget());
     onTimeout(timer_, this, [this] {
         timer_.start(kLookMs);
         look();
@@ -87,11 +97,9 @@ void UpdateCheckModule::look()
     // settings that could not be read: it may be switched off in them
     if (looking_ || !store.globalRead() || !GeneralSettings::load(store).updateCheck)
         return;
-    // the line goes to the chat of the shown tab: without a connection nobody would see it, and it comes once a day
-    if (!ts3().getCurrentServerConnectionHandlerID || !Plugin::instance().state().connected(ts3().getCurrentServerConnectionHandlerID()))
-        return;
     const qint64 now = QDateTime::currentSecsSinceEpoch();
-    const qint64 last = static_cast<qint64>(store.global().value(QStringLiteral("updates")).toObject().value(QStringLiteral("lookedAt")).toDouble());
+    const QJsonObject updates = store.global().value(QStringLiteral("updates")).toObject();
+    const qint64 last = static_cast<qint64>(updates.value(QStringLiteral("lookedAt")).toDouble());
     if (last <= now && now - last < kDaySecs)  // (a time ahead of now: the clock was set back since)
         return;
     looking_ = true;
@@ -102,14 +110,11 @@ void UpdateCheckModule::look()
                 logInfo(QStringLiteral("update_check"), QStringLiteral("no answer: %1").arg(newest.error));
                 return;
             }
-            SettingsStore& settings = Plugin::instance().settings();
-            QJsonObject global = settings.global();
-            global[QStringLiteral("updates")] = QJsonObject{{QStringLiteral("lookedAt"), static_cast<double>(now)}};
-            settings.setGlobal(global);
-            settings.save();
+            rememberAboutUpdates(QStringLiteral("lookedAt"), static_cast<double>(now));
             logInfo(QStringLiteral("update_check"), QStringLiteral("newest version: %1").arg(newest.version));
-            if (isNewerVersion(newest.version, QStringLiteral(PLUGIN_VERSION)))
-                printLinkToTab(i18n("DOA Plugin %1 is available:").arg(newest.version), newest.page);
+            const QString skipped = Plugin::instance().settings().global().value(QStringLiteral("updates")).toObject().value(QStringLiteral("skipped")).toString();
+            if (isNewerVersion(newest.version, QStringLiteral(PLUGIN_VERSION)) && newest.version != skipped)
+                showUpdateWindow(newest, false);
         });
     });
 }

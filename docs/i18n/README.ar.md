@@ -215,7 +215,7 @@
 لا. الإعدادات وسجل المحادثات والأشخاص الذين رأيتهم والنسخ الاحتياطية للقنوات كلها ملفات على حاسوبك، في المجلد <code dir="ltr">%APPDATA%\TS3Client\doa-plugin</code>. للاطلاع على معلومات مفصلة، راجع [PRIVACY.md](../../PRIVACY.md).
 
 **هل تخبرني بالإصدارات الجديدة؟**
-نعم، في المحادثة. يمكنك إيقاف ذلك من **DOA Plugin › الخيارات العامة › الإصدارات الجديدة**.
+نعم. يعرض لك الجديد في الإصدار، ويثبّته بنفسه إن أردت. يمكنك إيقاف ذلك من **DOA Plugin › الخيارات العامة › الإصدارات الجديدة**.
 
 **كيف أزيل الإضافة؟**
 في TeamSpeak من **Tools › Options › Addons**. تبقى بياناتك في المجلد المذكور أعلاه إلى أن تحذفه.
@@ -252,7 +252,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## الترخيص
 
-&rlm;Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+&rlm;Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 برنامج حر بموجب ترخيص [GPL-3.0-only](../../LICENSE)، بلا أي ضمان. تراخيص المكتبات: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

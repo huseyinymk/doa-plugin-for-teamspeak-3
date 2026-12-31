@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -29,12 +29,14 @@
 #include "plugin_info.h"
 #include "ui/general_page.h"
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QDateTime>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLabel>
 #include <QPushButton>
+#include <QTextBrowser>
 #include <QtTest>
 
 using namespace doa;
@@ -43,12 +45,22 @@ namespace {
 // GitHub's answer about a release with this tag (moc of Qt 5 loses the class behind a raw string literal).
 QByteArray release(const char* tag) { return QJsonDocument(QJsonObject{{"tag_name", tag}, {"name", "x"}}).toJson(); }
 
+QByteArray releaseWith(const QJsonObject& change, const QString& notes = QString()) { return releaseAnswer("99.0.0", "the new plugin", notes, change); }
+const QString kSha = QCryptographicHash::hash("the new plugin", QCryptographicHash::Sha256).toHex();
+
 qint64 lookedAt() { return static_cast<qint64>(Plugin::instance().settings().global().value("updates").toObject().value("lookedAt").toDouble()); }
 void setLookedAt(qint64 secs)
 {
     QJsonObject g = Plugin::instance().settings().global();
     g["updates"] = QJsonObject{{"lookedAt", static_cast<double>(secs)}};
     Plugin::instance().settings().setGlobal(g);
+}
+QWidget* updateWindow()
+{
+    for (QWidget* w : QApplication::topLevelWidgets())
+        if (w->objectName() == "doa_update" && w->isVisible())
+            return w;
+    return nullptr;
 }
 qint64 now() { return QDateTime::currentSecsSinceEpoch(); }
 }  // namespace
@@ -78,20 +90,88 @@ class UpdateCheckTests : public QObject {
         QVERIFY(!isNewerVersion("", "1.0.0"));
     }
 
-    void aNewerVersionIsSaidInTheChatWithItsLink()
+    void readsThePackageOfTheRelease()
     {
-        FakeServer s;
-        s.addTab(1, 1);
-        FakeGitHub github(release("v99.0.0"));
+        const ReleasePackage p = releasePackage(updatesLink().own, releaseWith({}));
+        QCOMPARE(p.address, QString("https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/download/v99.0.0/doa_plugin-99.0.0.ts3_plugin"));
+        QCOMPARE(p.size, qint64(14));
+        QCOMPARE(p.sha256, kSha.toLatin1());
+        // the repository was moved and the user confirmed it: its packages are taken, and only those
+        const QString moved = "https://api.github.com/repos/New/name/releases/latest";
+        QVERIFY(releasePackage(moved, releaseWith({})).address.isEmpty());
+        QVERIFY(!releasePackage(moved, releaseWith({{"browser_download_url", "https://github.com/new/name/releases/download/v99.0.0/doa_plugin-99.0.0.ts3_plugin"}})).address.isEmpty());
+    }
+
+    void aPackageThatCannotBeCheckedIsNotTaken()
+    {
+        const QString file = "/doa_plugin-99.0.0.ts3_plugin", repository = "https://github.com/huseyinymk/doa-plugin-for-teamspeak-3";
+        const QList<QJsonObject> wrong{
+            {{"digest", QJsonValue()}},
+            {{"digest", "sha256:12"}},
+            {{"digest", QStringLiteral("md5:") + kSha}},
+            {{"size", 0}},
+            {{"size", 65 * 1024 * 1024}},
+            {{"name", "doa_plugin-98.0.0.ts3_plugin"}},
+            {{"browser_download_url", "https://example.org/huseyinymk/doa-plugin-for-teamspeak-3/releases/download/v99.0.0" + file}},
+            {{"browser_download_url", "http" + repository.mid(5) + "/releases/download/v99.0.0" + file}},
+            {{"browser_download_url", repository + "-x/releases/download/v99.0.0" + file}},
+            {{"browser_download_url", repository + "/releases/download/v1.0.0" + file}},
+            {{"browser_download_url", repository + "/releases/download/v99.0.0/../../../../../x/y" + file}}};
+        for (const QJsonObject& change : wrong)
+            QVERIFY2(releasePackage(updatesLink().own, releaseWith(change)).address.isEmpty(), QJsonDocument(change).toJson().constData());
+        QVERIFY(!releasePackage(updatesLink().own, releaseWith({})).address.isEmpty());
+        QVERIFY(releasePackage(updatesLink().own, release("v99.0.0")).address.isEmpty());
+        QVERIFY(releasePackage(updatesLink().own, "no json").address.isEmpty());
+        QVERIFY(releasePackage("https://example.org/latest", releaseWith({})).address.isEmpty());  // not GitHub: only the page is offered
+    }
+
+    void readsWhatIsNew()
+    {
+        QCOMPARE(releaseNotes(releaseWith({}, "### Added\r\n\r\n- One\r\n- Two\r\n\r\n## Install\r\n\r\nDownload it below.\r\n")), QString("### Added\n\n- One\n- Two"));
+        QCOMPARE(releaseNotes(releaseWith({}, "Look: ![a picture](file://server/x.png)")), QString("Look: [a picture](file://server/x.png)"));  // nothing is loaded to show it
+        QCOMPARE(releaseNotes(releaseWith({}, QString(50000, 'x'))).size(), 20000);
+        QCOMPARE(releaseNotes("no json"), QString());
+    }
+
+    void aNewerVersionIsShown()
+    {
+        FakeServer s;  // (its tab is not connected: nobody has to be on a server for it)
+        FakeRelease github("99.0.0");
         UpdateCheckModule m;
         m.look();
-        QTRY_COMPARE(s.printed.size(), 1);
-        QVERIFY2(s.printed.first().contains("99.0.0"), qPrintable(s.printed.first()));
-        QVERIFY2(s.printed.first().contains("[url]https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest[/url]"), qPrintable(s.printed.first()));
+        QTRY_VERIFY(updateWindow());
+        QVERIFY2(updateWindow()->findChild<QLabel*>("title")->text().contains("99.0.0"), qPrintable(updateWindow()->findChild<QLabel*>("title")->text()));
+        QCOMPARE(updateWindow()->findChild<QTextBrowser*>("notes")->toPlainText(), QString("Added\nSomething new"));
         QVERIFY(qAbs(lookedAt() - now()) < 60);
         m.look();  // answered today: not asked again
         QTest::qWait(100);
         QCOMPARE(github.questions, 1);
+    }
+
+    void aSkippedVersionIsNotShownAgainButTheNextOneIs()
+    {
+        FakeServer s;
+        UpdateCheckModule m;
+        const auto lookTomorrow = [&](const QString& version) {
+            FakeRelease github(version);
+            rememberAboutUpdates("lookedAt", static_cast<double>(now() - 25 * 3600));
+            m.look();
+            QTRY_COMPARE(github.questions, 1);
+            QTRY_VERIFY(lookedAt() > now() - 60);
+            QTest::qWait(50);
+        };
+        lookTomorrow("99.0.0");
+        QVERIFY(updateWindow());
+        updateWindow()->findChild<QPushButton*>("later")->click();
+        QTRY_VERIFY(!updateWindow());
+        lookTomorrow("99.0.0");  // later = tomorrow
+        QVERIFY(updateWindow());
+        updateWindow()->findChild<QPushButton*>("skip")->click();
+        QTRY_VERIFY(!updateWindow());
+        lookTomorrow("99.0.0");
+        QVERIFY(!updateWindow());
+        lookTomorrow("99.0.1");
+        QVERIFY(updateWindow());
     }
 
     void onlyTheNameAndTheVersionAreSent()
@@ -116,7 +196,8 @@ class UpdateCheckTests : public QObject {
         UpdateCheckModule m;
         m.look();
         QTRY_VERIFY(lookedAt() > 0);
-        QVERIFY(s.printed.isEmpty());
+        QTest::qWait(50);
+        QVERIFY(!updateWindow());
     }
 
     void asksOnlyWhenItIsTimeAndSwitchedOn()
@@ -143,22 +224,6 @@ class UpdateCheckTests : public QObject {
         QTRY_COMPARE(github.questions, 1);
     }
 
-    void waitsForAChatThatIsConnected()
-    {
-        FakeServer s;
-        s.addTab(1, 1);
-        FakeGitHub github(release("v99.0.0"));
-        UpdateCheckModule m;
-        s.tabs[s.current].connected = false;
-        m.look();  // its line would be printed where nobody sees it
-        QTest::qWait(150);
-        QCOMPARE(github.questions, 0);
-        QCOMPARE(lookedAt(), qint64(0));
-        s.tabs[s.current].connected = true;
-        m.look();
-        QTRY_COMPARE(s.printed.size(), 1);
-    }
-
     void noAnswerIsTriedAgainTheNextTime()
     {
         FakeServer s;
@@ -177,14 +242,15 @@ class UpdateCheckTests : public QObject {
             QTest::qWait(100);
         }
         QCOMPARE(lookedAt(), qint64(0));
-        QVERIFY(s.printed.isEmpty());
+        QVERIFY(!updateWindow());
     }
 
     void aHugeAnswerIsCutOff()
     {
         FakeGitHub github(QByteArray(3 * 1024 * 1024, ' ') + release("v99.0.0"));
         QObject owner;
-        NewestVersion newest{"?", QString(), QString()};
+        NewestVersion newest;
+        newest.version = "?";
         askNewestVersion(&owner, updatesLink().own, [&](const NewestVersion& n) { newest = n; });
         QTRY_COMPARE(newest.version, QString());
         QVERIFY(!newest.error.isEmpty());
@@ -215,33 +281,37 @@ class UpdateCheckTests : public QObject {
         QVERIFY(daily && button && answer);
         QVERIFY(daily->isChecked());
         QVERIFY(answer->text().isEmpty());
-        QVERIFY(answer->openExternalLinks());
         daily->setChecked(false);
         page.apply();
         QVERIFY(!GeneralSettings::load(Plugin::instance().settings()).updateCheck);
         {
-            FakeGitHub github(release("v99.0.0"));
-            button->click();  // asked for: also while it is switched off
+            FakeRelease github("99.0.0");
+            rememberAboutUpdates("skipped", "99.0.0");
+            button->click();  // asked for: also while it is switched off, and a skipped one
             QVERIFY(!button->isEnabled());
             QTRY_VERIFY(button->isEnabled());
             QVERIFY2(answer->text().contains("99.0.0"), qPrintable(answer->text()));
-            QVERIFY2(answer->text().contains("href=\"https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest\""), qPrintable(answer->text()));
+            QVERIFY(updateWindow());
+            updateWindow()->close();
+            QTRY_VERIFY(!updateWindow());
         }
         {
             FakeGitHub github(release("v" PLUGIN_VERSION));
             button->click();
             QTRY_VERIFY(button->isEnabled());
-            QVERIFY2(answer->text().contains(PLUGIN_VERSION) && !answer->text().contains("href"), qPrintable(answer->text()));
+            QVERIFY2(answer->text().contains(PLUGIN_VERSION), qPrintable(answer->text()));
+            QVERIFY(!updateWindow());
         }
         {
             FakeGitHub github("<b>x</b>", "500 <b>Oops</b>");
             button->click();
             QTRY_VERIFY(button->isEnabled());
-            QVERIFY2(!answer->text().contains("<b>"), qPrintable(answer->text()));  // an answer is never read as HTML
+            QCOMPARE(answer->textFormat(), Qt::PlainText);  // an answer is never read as HTML
             QVERIFY(!answer->text().contains("99.0.0"));
         }
-        QVERIFY(s.printed.isEmpty());
     }
+
+    void cleanup() { closeDoaWindows(); }
 };
 DOA_TEST(UpdateCheckTests)
 

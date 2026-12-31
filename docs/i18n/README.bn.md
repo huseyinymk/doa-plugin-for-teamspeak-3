@@ -213,7 +213,7 @@
 না। সেটিংস, চ্যাট লগ, আপনি যাঁদের দেখেছেন এবং চ্যানেলের ব্যাকআপ, সবই আপনার কম্পিউটারের ফাইল, `%APPDATA%\TS3Client\doa-plugin` ফোল্ডারে। বিস্তারিত তথ্যের জন্য [PRIVACY.md](../../PRIVACY.md) দেখুন।
 
 **এটি কি আমাকে নতুন সংস্করণের কথা জানায়?**
-হ্যাঁ, চ্যাটে। **DOA Plugin › সাধারণ অপশন › নতুন সংস্করণ** থেকে আপনি এটি বন্ধ করতে পারেন।
+হ্যাঁ। এটি নতুন সংস্করণে কী নতুন আছে তা দেখায় এবং আপনি চাইলে নিজেই সেটি ইনস্টল করে। **DOA Plugin › সাধারণ অপশন › নতুন সংস্করণ** থেকে আপনি এটি বন্ধ করতে পারেন।
 
 **এটি কীভাবে সরাব?**
 TeamSpeak-এর **Tools › Options › Addons** থেকে। আপনি মুছে না ফেলা পর্যন্ত আপনার ডেটা উপরে বলা ফোল্ডারেই থাকে।
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## লাইসেন্স
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) লাইসেন্সের অধীনে মুক্ত সফটওয়্যার, কোনো ওয়ারেন্টি ছাড়া। লাইব্রেরিগুলির লাইসেন্স: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

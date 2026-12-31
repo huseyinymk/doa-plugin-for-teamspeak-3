@@ -213,7 +213,7 @@ Tidak. TeamSpeak tidak memberikan kata sandi channel ke plugin, jadi Anda akan d
 Tidak. Pengaturan, log chat, orang-orang yang pernah Anda lihat, dan cadangan channel adalah file di komputer Anda, di `%APPDATA%\TS3Client\doa-plugin`. Untuk informasi terperinci, lihat [PRIVACY.md](../../PRIVACY.md).
 
 **Apakah plugin ini memberi tahu saya tentang versi baru?**
-Ya, di chat. Anda bisa mematikannya di **DOA Plugin › Opsi Umum › Versi baru**.
+Ya. Plugin ini menunjukkan apa yang baru dan, jika Anda mau, memasang sendiri versi barunya. Anda bisa mematikannya di **DOA Plugin › Opsi Umum › Versi baru**.
 
 **Bagaimana cara menghapus plugin ini?**
 Di TeamSpeak pada **Tools › Options › Addons**. Data Anda tetap ada di folder yang disebutkan di atas sampai Anda menghapusnya.
@@ -246,7 +246,7 @@ Perintah build pertama menjalankan pengujian, yang kedua menaruh paket penginsta
 
 ## Lisensi
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Perangkat lunak bebas dengan lisensi [GPL-3.0-only](../../LICENSE), tanpa jaminan apa pun. Lisensi pustaka yang dipakai: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

@@ -213,7 +213,7 @@ No. TeamSpeak does not give channel passwords to plugins, so you are asked for a
 No. Settings, the chat log, the people you have seen and the channel backups are files on your computer, in `%APPDATA%\TS3Client\doa-plugin`. For detailed information, see [PRIVACY.md](PRIVACY.md).
 
 **Does it tell me about new versions?**
-Yes, in the chat. You can switch this off under **DOA Plugin › General Options › New versions**.
+Yes. It shows you what is new and installs the new version itself if you want. You can switch this off under **DOA Plugin › General Options › New versions**.
 
 **How do I remove it?**
 In TeamSpeak under **Tools › Options › Addons**. Your data stays in the folder above until you delete it.
@@ -246,7 +246,7 @@ The first build command runs the tests, the second puts the installer package in
 
 ## License
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Free software under the [GPL-3.0-only](LICENSE) license, without any warranty. Licenses of the libraries: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 

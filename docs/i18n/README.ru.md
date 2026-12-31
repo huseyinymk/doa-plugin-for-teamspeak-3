@@ -213,7 +213,7 @@
 Нет. Настройки, журнал чата, люди, которых вы видели, и копии каналов хранятся в файлах на вашем компьютере, в `%APPDATA%\TS3Client\doa-plugin`. Подробная информация — в файле [PRIVACY.md](../../PRIVACY.md).
 
 **Сообщает ли он о новых версиях?**
-Да, в чате. Это можно отключить в **DOA Plugin › Общие настройки › Новые версии**.
+Да. Он показывает, что нового, и, если вы хотите, сам устанавливает новую версию. Это можно отключить в **DOA Plugin › Общие настройки › Новые версии**.
 
 **Как удалить плагин?**
 В TeamSpeak в разделе **Tools › Options › Addons**. Ваши данные останутся в указанной выше папке, пока вы их не удалите.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## Лицензия
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Свободная программа под лицензией [GPL-3.0-only](../../LICENSE), без каких-либо гарантий. Лицензии библиотек: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

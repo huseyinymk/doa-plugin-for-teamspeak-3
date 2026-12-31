@@ -213,7 +213,7 @@ Nein. TeamSpeak gibt Channelpasswörter nicht an Plugins weiter, deshalb wirst d
 Nein. Einstellungen, das Chatprotokoll, die Personen, die du gesehen hast, und die Channelsicherungen sind Dateien auf deinem Computer, in `%APPDATA%\TS3Client\doa-plugin`. Ausführliche Informationen findest du in [PRIVACY.md](../../PRIVACY.md).
 
 **Sagt es mir, wenn es eine neue Version gibt?**
-Ja, im Chat. Du kannst das unter **DOA Plugin › Allgemeine Optionen › Neue Versionen** ausschalten.
+Ja. Es zeigt dir, was neu ist, und installiert die neue Version selbst, wenn du willst. Du kannst das unter **DOA Plugin › Allgemeine Optionen › Neue Versionen** ausschalten.
 
 **Wie entferne ich das Plugin?**
 In TeamSpeak unter **Tools › Options › Addons**. Deine Daten bleiben im oben genannten Ordner, bis du sie löschst.
@@ -246,7 +246,7 @@ Der erste Build-Befehl führt die Tests aus, der zweite legt das Installationspa
 
 ## Lizenz
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Freie Software unter der Lizenz [GPL-3.0-only](../../LICENSE), ohne jede Gewährleistung. Lizenzen der Bibliotheken: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

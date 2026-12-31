@@ -213,7 +213,7 @@
 いいえ。設定、チャットログ、見かけた人の記録、チャンネルのバックアップは、自分のコンピューターの `%APPDATA%\TS3Client\doa-plugin` にファイルとして保存されます。詳しくは [PRIVACY.md](../../PRIVACY.md) をご覧ください。
 
 **新しいバージョンを知らせてくれますか？**
-はい、チャットでお知らせします。この機能は **DOA Plugin › 全般オプション › 新しいバージョン** でオフにできます。
+はい。新しくなった点を表示し、ご希望であれば新しいバージョンのインストールまで行います。この機能は **DOA Plugin › 全般オプション › 新しいバージョン** でオフにできます。
 
 **プラグインを削除するには？**
 TeamSpeak の **Tools › Options › Addons** で削除できます。データは、自分で消すまで上記のフォルダーに残ります。
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## ライセンス
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) ライセンスの自由ソフトウェアです。いかなる保証もありません。ライブラリのライセンス：[THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

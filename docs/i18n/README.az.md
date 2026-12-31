@@ -213,7 +213,7 @@ Xeyr. TeamSpeak kanal parollarını plaqinlərə vermir, ona görə də sizdən 
 Xeyr. Parametrlər, söhbət jurnalı, gördüyünüz istifadəçilər və kanalların ehtiyat nüsxələri kompüterinizdə, `%APPDATA%\TS3Client\doa-plugin` qovluğundakı fayllardır. Ətraflı məlumat üçün [PRIVACY.md](../../PRIVACY.md) faylına baxın.
 
 **Yeni versiyalar haqqında xəbər verir?**
-Bəli, söhbətdə. Bunu **DOA Plugin › Ümumi parametrlər › Yeni versiyalar** bölməsində söndürə bilərsiniz.
+Bəli. Yeni versiyada nəyin dəyişdiyini göstərir və istəsəniz, onu özü quraşdırır. Bunu **DOA Plugin › Ümumi parametrlər › Yeni versiyalar** bölməsində söndürə bilərsiniz.
 
 **Plaqini necə silim?**
 TeamSpeak-də **Tools › Options › Addons** bölməsində. Məlumatlarınız, siz silənə qədər, yuxarıda göstərilən qovluqda qalır.
@@ -246,7 +246,7 @@ Birinci yığma əmri testləri işə salır, ikincisi quraşdırma paketini `bu
 
 ## Lisenziya
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) lisenziyası ilə yayılan azad proqramdır, heç bir zəmanət verilmir. Kitabxanaların lisenziyaları: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

@@ -1,5 +1,5 @@
 # DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of DOA Plugin for TeamSpeak 3.
 #
@@ -618,7 +618,7 @@ T 'settings: a look for a new version' {
         foreach ($tag in 'v99.0.0', 'v0.0.1') {
             $client = $listener.AcceptTcpClient(); $stream = $client.GetStream()
             [void]$stream.Read([byte[]]::new(8192), 0, 8192)
-            $body = "{`"tag_name`":`"$tag`"}"
+            $body = "{`"tag_name`":`"$tag`",`"body`":`"### Added\n\n- **Something** new\n- [A page](https://example.org)\n\n## Install\n\nBy hand.`"}"
             $stream.Write([Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n$body")); $client.Close()
         }
     }
@@ -626,7 +626,11 @@ T 'settings: a look for a new version' {
         $r = E "updates http://127.0.0.1:$($web.LocalEndpoint.Port)/latest"; Need ($r -match '^OK') "updates: $r"
         Page 'General'
         Click-W 'doa_settings' 'page_general/checkNow'
-        Need (Until { (V 'dialog doa_settings get page_general/updateAnswer') -match '99\.0\.0 is available.*https://github\.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest' }) 'the newer version is shown with its link'
+        Need (Win 'doa_update') 'no window about the newer version'; Need ((V 'dialog doa_settings get page_general/updateAnswer') -match '99\.0\.0 is available') 'the page does not say it'
+        $new = V 'dialog doa_update get notes'; Need ($new -match 'Something new' -and $new -notmatch 'By hand') "what is new: '$new'"
+        [void](E 'dialog doa_update shot update_window')
+        Need ((V 'dialog doa_update get install') -match 'Open Download Page') 'a release without a package can be installed'; Click-W 'doa_update' 'skip'; [void](Gone 'doa_update')
+        Need ((Get-Content (Join-Path $E2EDataDir 'global.json') -Raw | ConvertFrom-Json).updates.skipped -eq '99.0.0') 'not remembered as skipped'
         Click-W 'doa_settings' 'page_general/checkNow'
         Need (Until { (V 'dialog doa_settings get page_general/updateAnswer') -match 'is the newest version' }) 'an older one is not offered'
     } finally { [void](E 'updates off'); $web.Stop(); Remove-Job $job -Force }
@@ -654,12 +658,13 @@ T 'settings: a link that has moved is asked about' {
         Click-W 'doa_link_moved' 'more'; Need (Win 'doa_info') 'More info shows nothing'; [void](E 'dialog doa_info shot link_moved_why'); [void](E 'dialog doa_info accept'); [void](Gone 'doa_info')
         Click-W 'doa_link_moved' 'cancel'; Need (Gone 'doa_link_moved') 'Cancel does not close it'
         Click-W 'doa_settings' 'page_general/checkNow'; Need (Win 'doa_link_moved') 'the version check does not ask'
-        Click-W 'doa_link_moved' 'confirm'; Need (Until { (V 'dialog doa_settings get page_general/updateAnswer') -match '99\.0\.0 is available.*https://github\.com/new/name/releases/latest' }) 'the confirmed address is not used'
-        Click-W 'doa_settings' 'page_general/checkNow'; Start-Sleep 1; Need (Gone 'doa_link_moved') 'asked again about a confirmed address'
+        Click-W 'doa_link_moved' 'confirm'; Need (Win 'doa_update') 'the confirmed address is not used'; Click-W 'doa_update' 'later'; [void](Gone 'doa_update')
+        Click-W 'doa_settings' 'page_general/checkNow'; Need (Win 'doa_update') 'no answer the second time'; Need (Gone 'doa_link_moved') 'asked again about a confirmed address'; Click-W 'doa_update' 'later'; [void](Gone 'doa_update')
         $kept = (Get-Content (Join-Path $E2EDataDir 'global.json') -Raw | ConvertFrom-Json).links.'doa-plugin-updates'.confirmed
         Need ($kept -eq 'https://api.github.com/repos/new/name/releases/latest') "kept: $kept"
         $now.updates = 'https://api.github.com/repos/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest'  # back where it was: used without a question
-        Click-W 'doa_settings' 'page_general/checkNow'; Need (Until { (V 'dialog doa_settings get page_general/updateAnswer') -match 'https://github\.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest' }) 'the confirmed address is still used'
+        Click-W 'doa_settings' 'page_general/checkNow'; Need (Win 'doa_update') 'asked about the address it knows'; Click-W 'doa_update' 'later'; [void](Gone 'doa_update')
+        Need (-not (Get-Content (Join-Path $E2EDataDir 'global.json') -Raw | ConvertFrom-Json).links.'doa-plugin-updates'.confirmed) 'the confirmed address is still used'
     } finally { [void](E 'links off'); [void](E 'updates off'); $web.Stop(); Remove-Job $job -Force }
 }
 T 'settings: English context menus' {
@@ -732,6 +737,43 @@ T 'plugin: TeamSpeak quits cleanly and starts again' {
     Need (Stop-TS3Client) 'it was not running'; Need (-not (Close-TS3ErrorReports 5) -and (Dumps) -eq $z) 'it crashed while quitting'
     Need (@(Doa '\[core\] shutdown').Count -ge 1) 'DOA did not shut down'; $script:t0 = Get-Date; Start-TS3Client -E2E
     Need (WaitDoa 'Top menu installed' 40) 'no menu after the start'; Start-Sleep 3
+}
+T 'plugin: an update is downloaded, installed and used after a restart' {
+    # this build with a DLL one byte longer, offered as version 99.0.0 by a server that answers like GitHub
+    $dll = Join-Path (Get-TS3PluginDir) 'doa_plugin_win64.dll'; $was = [IO.File]::ReadAllBytes($dll); $new = $was + [byte]0
+    $memory = [IO.MemoryStream]::new(); $zip = [IO.Compression.ZipArchive]::new($memory, 'Create', $true)
+    $version = [regex]::Match((Get-Content 'plugins/doa_plugin/CMakeLists.txt' -Raw), 'DOA_VERSION (\S+)\)').Groups[1].Value
+    $ini = [Text.Encoding]::UTF8.GetBytes("Name = DOA Plugin for TeamSpeak 3`nType = Plugin`nAuthor = Hüseyin Yamakoğlu`nVersion = $version`nPlatforms = win64`nDescription = `"test`"`n")
+    foreach ($f in @{ Name = 'package.ini'; Data = $ini }, @{ Name = 'plugins/doa_plugin_win64.dll'; Data = $new }) { $s = $zip.CreateEntry($f.Name).Open(); $s.Write($f.Data, 0, $f.Data.Length); $s.Close() }
+    $zip.Dispose(); $package = $memory.ToArray(); $sha = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($package)).ToLower()
+    $path = '/huseyinymk/doa-plugin-for-teamspeak-3/releases/download/v99.0.0/doa_plugin-99.0.0.ts3_plugin'
+    $answer = [Text.Encoding]::UTF8.GetBytes((@{ tag_name = 'v99.0.0'; body = "### Added`n`n- **Automatic updates**"; assets = @(@{ name = 'doa_plugin-99.0.0.ts3_plugin'; size = $package.Length; digest = "sha256:$sha"; browser_download_url = "https://github.com$path" }) } | ConvertTo-Json -Depth 5))
+    $web = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $web.Start()
+    $job = Start-ThreadJob {
+        $listener = $using:web; $answer = $using:answer; $package = $using:package; $path = $using:path
+        while ($true) {
+            $client = $listener.AcceptTcpClient(); $stream = $client.GetStream(); $buffer = [byte[]]::new(8192)
+            $asked = [Text.Encoding]::ASCII.GetString($buffer, 0, $stream.Read($buffer, 0, 8192))
+            $body = if ($asked.StartsWith('GET /latest ')) { $answer } elseif ($asked.StartsWith("GET $path ")) { $package } else { [byte[]]::new(0) }
+            $head = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n")
+            $stream.Write($head, 0, $head.Length); $stream.Write($body, 0, $body.Length); $client.Close()
+        }
+    }
+    try {
+        $id = (Get-Process ts3client_win64).Id; [void](E "updates http://127.0.0.1:$($web.LocalEndpoint.Port)/latest")
+        Page 'General'; Click-W 'doa_settings' 'page_general/checkNow'; Need (Win 'doa_update') 'no window'; [void](E 'dialog doa_update shot update_offered')
+        $right = $package[-1]; $package[-1] = $right -bxor 1  # (the server sends the same array) a file that is not the published one
+        Click-W 'doa_update' 'install'; Need (Until { (V 'dialog doa_update get text') -match 'could not be installed: the downloaded file is not the published one' } 30) "a wrong file: $(V 'dialog doa_update get text')"
+        [void](E 'dialog doa_update shot update_failed'); Need ((Get-Item $dll).Length -eq $was.Length) 'the wrong file was installed'; $package[-1] = $right
+        Click-W 'doa_update' 'later'; [void](Gone 'doa_update'); Click-W 'doa_settings' 'page_general/checkNow'; [void](Win 'doa_update')
+        Click-W 'doa_update' 'install'; Need (Until { (V 'dialog doa_update get text') -match '99\.0\.0 is installed' } 30) "after Download and Install: $(V 'dialog doa_update get text')"
+        [void](E 'dialog doa_update shot update_installed'); Need ((Get-Process ts3client_win64).Id -eq $id) 'TeamSpeak restarted without being asked'
+        Need ((Get-Item $dll).Length -eq $new.Length) 'the new DLL is not there'; Need (-not (Test-Path (Join-Path $E2EDataDir 'update'))) 'the package was kept'
+        $z = Dumps; $script:t0 = Get-Date; Click-W 'doa_update' 'install'
+        Need (Until { $p = Get-Process ts3client_win64 -ErrorAction SilentlyContinue; $p -and $p.Id -ne $id } 60) 'TeamSpeak did not come back'
+        Need (WaitDoa 'Top menu installed' 40) 'DOA is not there after the restart (or without the options of the command line)'; Need ((Dumps) -eq $z) 'it crashed'
+        Need (Until { -not (Test-Path "$dll.old") }) 'the old DLL was kept'; Need (Until { (E 'windows') -match '^OK' } 20) 'the testkit does not answer'
+    } finally { $web.Stop(); Remove-Job $job -Force; [void](Stop-TS3Client); [IO.File]::WriteAllBytes($dll, $was); Remove-Item "$dll.old" -ErrorAction SilentlyContinue; Start-TS3Client -E2E; [void](Until { (E 'windows') -match '^OK' } 40) }
 }
 
 # ---------------------------------------------------------------- summary

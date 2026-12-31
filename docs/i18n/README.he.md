@@ -215,7 +215,7 @@
 לא. ההגדרות, יומן הצ'אט, האנשים שראיתם וגיבויי הערוצים הם קבצים במחשב שלכם, בתיקייה <code dir="ltr">%APPDATA%\TS3Client\doa-plugin</code>. למידע מפורט, ראו [PRIVACY.md](../../PRIVACY.md).
 
 **האם הוא מודיע לי על גרסאות חדשות?**
-כן, בצ'אט. אפשר לכבות זאת תחת **DOA Plugin › אפשרויות כלליות › גרסאות חדשות**.
+כן. הוא מראה לכם מה חדש, ואם תרצו, מתקין בעצמו את הגרסה החדשה. אפשר לכבות זאת תחת **DOA Plugin › אפשרויות כלליות › גרסאות חדשות**.
 
 **איך מסירים את התוסף?**
 ב-TeamSpeak תחת **Tools › Options › Addons**. הנתונים שלכם נשארים בתיקייה שצוינה למעלה עד שתמחקו אותה.
@@ -252,7 +252,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## רישיון
 
-&rlm;Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+&rlm;Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 תוכנה חופשית ברישיון [GPL-3.0-only](../../LICENSE), ללא כל אחריות. הרישיונות של הספריות: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

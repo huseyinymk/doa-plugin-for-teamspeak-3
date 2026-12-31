@@ -21,7 +21,7 @@ The plugin itself connects to these places:
 
 - **The TeamSpeak servers you connect to.** For the connection history it looks up their addresses the way TeamSpeak does. The Query Console connects to the server you enter there; that connection is not encrypted, because ServerQuery has no encryption.
 - **yamakoglu.com**, the developer's own site: before the plugin looks for a newer version, and when you press one of the two GitHub buttons in **General Options**, it asks where that page is now. It sends its name and version and the name of the link, and nothing about you. If there is no answer, it uses the address it knows.
-- **GitHub:** once a day, the plugin asks for the number of the newest version. It sends its name and version. It downloads and installs nothing.
+- **GitHub:** once a day, the plugin asks for the newest version. It sends its name and version. If you press **Download and Install**, it downloads the new version from there. Without that, it downloads and installs nothing.
 
 Like every server, yamakoglu.com and GitHub see your IP address. To stop the daily questions, switch off **Look for a new version once a day** in **DOA Plugin › General Options**.
 

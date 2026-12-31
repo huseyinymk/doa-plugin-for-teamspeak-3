@@ -213,7 +213,7 @@ Non. TeamSpeak ne communique pas les mots de passe des salons aux plugins ; un 
 Non. Les réglages, le journal de discussion, les personnes que vous avez vues et les sauvegardes de salons sont des fichiers sur votre ordinateur, dans `%APPDATA%\TS3Client\doa-plugin`. Pour des informations détaillées, consultez [PRIVACY.md](../../PRIVACY.md).
 
 **Me prévient-il des nouvelles versions ?**
-Oui, dans la discussion. Vous pouvez désactiver cette recherche sous **DOA Plugin › Options générales › Nouvelles versions**.
+Oui. Il vous montre les nouveautés et, si vous le voulez, installe lui-même la nouvelle version. Vous pouvez désactiver cette recherche sous **DOA Plugin › Options générales › Nouvelles versions**.
 
 **Comment le désinstaller ?**
 Dans TeamSpeak, sous **Tools › Options › Addons**. Vos données restent dans le dossier indiqué plus haut tant que vous ne le supprimez pas.
@@ -246,7 +246,7 @@ La première commande de compilation lance les tests, la seconde place le paquet
 
 ## Licence
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Logiciel libre sous licence [GPL-3.0-only](../../LICENSE), sans aucune garantie. Licences des bibliothèques&nbsp;: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -1265,7 +1265,7 @@ class ProtectionModuleTests : public QObject {
         auto* about = page.findChild<QLabel*>("about");
         QVERIFY(about);
         const QString text = about->text();
-        for (const char* part : {"DOA Plugin for TeamSpeak 3 v" PLUGIN_VERSION, "Copyright (C) 2026 Hüseyin Yamakoğlu", "https://www.gnu.org/licenses/gpl-3.0.html"})
+        for (const char* part : {"DOA Plugin for TeamSpeak 3 v" PLUGIN_VERSION, "Copyright (C) 2026, 2027 Hüseyin Yamakoğlu", "https://www.gnu.org/licenses/gpl-3.0.html"})
             QVERIFY2(text.contains(QString::fromUtf8(part)), part);
         QCOMPARE(QTextDocumentFragment::fromHtml(text).toPlainText().section('\n', -1), QString("Licensed under GNU GPL 3.0"));
         QVERIFY(about->openExternalLinks());

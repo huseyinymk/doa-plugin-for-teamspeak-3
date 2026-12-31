@@ -22,7 +22,7 @@ GitHub builds every release from the public source code and signs a record of it
 gh attestation verify .\doa_plugin-<version>.ts3_plugin --repo huseyinymk/doa-plugin-for-teamspeak-3
 ```
 
-Without it: the release page shows the SHA-256 checksum of the file, and `Get-FileHash .\doa_plugin-<version>.ts3_plugin` in PowerShell shows the one of your download. Both have to be the same.
+Without it: the release page shows the SHA-256 checksum of the file, and `Get-FileHash .\doa_plugin-<version>.ts3_plugin` in PowerShell shows the one of your download. Both have to be the same. An update from inside the plugin makes this comparison itself.
 
 ## Supported Versions
 
@@ -36,6 +36,6 @@ Only the latest release receives security fixes.
 - Data that leaves your computer, or that somebody else can read: the chat log, notes, the connection history, saved ServerQuery passwords.
 - Files the plugin reads: imported bans, restored settings, channel backups.
 - A protection or mass action that hits people it should leave out.
-- The build of the published plugin file, and what the plugin asks on the internet ([Privacy](PRIVACY.md)).
+- The build of the published plugin file, the update from inside the plugin, and what the plugin asks on the internet ([Privacy](PRIVACY.md)).
 
 **Out of scope:** the TeamSpeak client and server themselves. Please report those to TeamSpeak.

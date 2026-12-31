@@ -213,7 +213,7 @@ Nee. TeamSpeak geeft kanaalwachtwoorden niet aan plug-ins, dus je wordt om een n
 Nee. Instellingen, het chatlogboek, de mensen die je hebt gezien en de back-ups van kanalen zijn bestanden op je computer, in `%APPDATA%\TS3Client\doa-plugin`. Zie [PRIVACY.md](../../PRIVACY.md) voor uitgebreide informatie.
 
 **Laat de plug-in het me weten als er een nieuwe versie is?**
-Ja, in de chat. Je kunt dit uitschakelen onder **DOA Plugin › Algemene opties › Nieuwe versies**.
+Ja. Hij laat zien wat er nieuw is en installeert de nieuwe versie zelf, als je dat wilt. Je kunt dit uitschakelen onder **DOA Plugin › Algemene opties › Nieuwe versies**.
 
 **Hoe verwijder ik de plug-in?**
 In TeamSpeak onder **Tools › Options › Addons**. Je gegevens blijven in de hierboven genoemde map staan tot je ze verwijdert.
@@ -246,7 +246,7 @@ De eerste buildopdracht voert de tests uit, de tweede zet het installatiepakket 
 
 ## Licentie
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Vrije software onder de licentie [GPL-3.0-only](../../LICENSE), zonder enige garantie. Licenties van de bibliotheken: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

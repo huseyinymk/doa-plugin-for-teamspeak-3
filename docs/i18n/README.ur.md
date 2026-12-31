@@ -215,7 +215,7 @@
 نہیں۔ ترتیبات، چیٹ لاگ، آپ کے دیکھے ہوئے لوگ اور چینلز کے بیک اپ آپ کے کمپیوٹر پر موجود فائلیں ہیں، فولڈر <code dir="ltr">%APPDATA%\TS3Client\doa-plugin</code> میں۔ تفصیلی معلومات کے لیے [PRIVACY.md](../../PRIVACY.md) دیکھیں۔
 
 **کیا یہ مجھے نئے ورژن کے بارے میں بتاتا ہے؟**
-جی ہاں، چیٹ میں۔ آپ اسے **DOA Plugin › عمومی اختیارات › نئے ورژن** میں بند کر سکتے ہیں۔
+جی ہاں۔ یہ آپ کو دکھاتا ہے کہ نیا کیا ہے اور اگر آپ چاہیں تو نیا ورژن خود انسٹال کرتا ہے۔ آپ اسے **DOA Plugin › عمومی اختیارات › نئے ورژن** میں بند کر سکتے ہیں۔
 
 **اسے کیسے ہٹاؤں؟**
 یہ TeamSpeak میں **Tools › Options › Addons** کے تحت ہوتا ہے۔ آپ کا ڈیٹا اوپر والے فولڈر میں رہتا ہے جب تک آپ اسے حذف نہ کریں۔
@@ -252,7 +252,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## لائسنس
 
-&rlm;Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+&rlm;Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 یہ [GPL-3.0-only](../../LICENSE) لائسنس کے تحت آزاد سافٹ ویئر ہے، بغیر کسی ضمانت کے۔ لائبریریوں کے لائسنس: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

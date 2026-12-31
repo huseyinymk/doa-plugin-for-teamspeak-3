@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -22,7 +22,7 @@
 #include "core/logger.h"
 #include "core/plugin.h"
 #include "core/settings_store.h"
-#include "plugin_info.h"
+#include "core/web_request.h"
 #include "ui/dialogs.h"
 
 #include <QCoreApplication>
@@ -31,7 +31,6 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPointer>
-#include <QTimer>
 #include <QWidget>
 
 namespace doa {
@@ -70,12 +69,10 @@ void remember(const ProjectLink& link, const QString& confirmed, const QString& 
 void askLinkServer(QObject* owner, const ProjectLink& link, std::function<void(const QString&)> done)
 {
     auto* manager = new QNetworkAccessManager(owner);
-    QNetworkRequest request(questionUrl(link));
+    QNetworkRequest request = webRequest(questionUrl(link));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);  // the address is read, not opened
-    request.setRawHeader("User-Agent", "DOA-Plugin/" PLUGIN_VERSION);
-    request.setRawHeader("Accept-Language", "en");  // Qt would send the language of Windows
     QNetworkReply* reply = manager->get(request);
-    QTimer::singleShot(kPatienceMs, reply, [reply] { reply->abort(); });  // in all, however slowly it answers
+    after(kPatienceMs, [reply] { reply->abort(); }, reply);  // in all, however slowly it answers
     QObject::connect(reply, &QNetworkReply::finished, reply, [manager, reply, name = link.name, done = std::move(done)] {
         manager->deleteLater();  // with the reply
         CrashGuard::run(nullptr, "project link", [&] {

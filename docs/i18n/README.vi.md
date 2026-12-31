@@ -213,7 +213,7 @@ Không. TeamSpeak không cung cấp mật khẩu kênh cho plugin, nên bạn s�
 Không. Cài đặt, nhật ký chat, những người bạn từng thấy và bản sao lưu kênh đều là các tệp trên máy tính của bạn, trong `%APPDATA%\TS3Client\doa-plugin`. Để biết thông tin chi tiết, hãy xem [PRIVACY.md](../../PRIVACY.md).
 
 **Nó có báo cho tôi khi có phiên bản mới không?**
-Có, trong chat. Bạn có thể tắt việc này trong **DOA Plugin › Tùy chọn chung › Phiên bản mới**.
+Có. Plugin cho bạn thấy có gì mới và tự cài đặt phiên bản mới nếu bạn muốn. Bạn có thể tắt việc này trong **DOA Plugin › Tùy chọn chung › Phiên bản mới**.
 
 **Làm sao để gỡ plugin?**
 Trong TeamSpeak, tại **Tools › Options › Addons**. Dữ liệu của bạn vẫn nằm trong thư mục nêu trên cho đến khi bạn xóa nó.
@@ -246,7 +246,7 @@ Lệnh build đầu tiên chạy các bài kiểm thử, lệnh thứ hai đặt
 
 ## Giấy phép
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Phần mềm tự do theo giấy phép [GPL-3.0-only](../../LICENSE), không kèm bất kỳ bảo hành nào. Giấy phép của các thư viện: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

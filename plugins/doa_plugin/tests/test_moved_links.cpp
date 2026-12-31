@@ -1,5 +1,5 @@
 // DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of DOA Plugin for TeamSpeak 3.
 //
@@ -27,9 +27,11 @@
 #include "modules/settings/update_check.h"
 #include "ui/general_page.h"
 
+#include <QAbstractEventDispatcher>
 #include <QApplication>
 #include <QDesktopServices>
 #include <QDialog>
+#include <QDirIterator>
 #include <QElapsedTimer>
 #include <QLabel>
 #include <QLayout>
@@ -43,10 +45,10 @@ const char* const kMoved = "https://codeberg.org/someone/doa-plugin";
 
 QByteArray release(const char* tag, const char* page = "") { return QJsonDocument(QJsonObject{{"tag_name", tag}, {"html_url", page}}).toJson(); }
 
-QDialog* box()
+QDialog* box(const char* name = "doa_link_moved")
 {
     for (QWidget* w : QApplication::topLevelWidgets())
-        if (w->objectName() == QLatin1String("doa_link_moved") && w->isVisible())
+        if (w->objectName() == QLatin1String(name) && w->isVisible())
             return static_cast<QDialog*>(w);
     return nullptr;
 }
@@ -315,9 +317,40 @@ class MovedLinksTests : public QObject {
         QTest::qWait(100);
         QCOMPARE(links.questions, 1);
         press(box(), "confirm");
-        QTRY_COMPARE(s.printed.size(), 1);
-        QVERIFY2(s.printed.first().contains("[url]https://github.com/new/name/releases/latest[/url]"), qPrintable(s.printed.first()));
+        QTRY_VERIFY(box("doa_update"));
         QCOMPARE(github.questions, 1);
+        Browser browser;
+        press(box("doa_update"), "install");  // (this release has no package: the page is opened)
+        QCOMPARE(browser.opened, QStringList("https://github.com/new/name/releases/latest"));
+    }
+
+    // A timer of QTimer::singleShot() belongs to Qt's event dispatcher. It outlives the plugin, and TeamSpeak crashed on it at its
+    // exit: after a question about a link in 1.0.0, and after an update.
+    void noTimerOutlivesThePlugin()
+    {
+        const auto left = [] {
+            int n = 0;
+            for (const QObject* o : QAbstractEventDispatcher::instance()->children())
+                n += qstrcmp(o->metaObject()->className(), "QSingleShotTimer") == 0;
+            return n;
+        };
+        const int before = left();
+        FakeLinks links;
+        links.silent = true;
+        auto* owner = new QObject;
+        askLinkServer(owner, sourceCodeLink(), [](const QString&) {});
+        delete owner;
+        QCOMPARE(left(), before);
+        // and nowhere else in the plugin
+        QDirIterator sources(QStringLiteral(DOA_REPOSITORY "/plugins/doa_plugin/src"), {"*.cpp", "*.h"}, QDir::Files, QDirIterator::Subdirectories);
+        int files = 0;
+        while (sources.hasNext()) {
+            QFile f(sources.next());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            QVERIFY2(!f.readAll().contains("singleShot("), qPrintable(f.fileName()));
+            ++files;
+        }
+        QVERIFY(files > 100);
     }
 
     void closingTheOwnerCancelsTheQuestion()

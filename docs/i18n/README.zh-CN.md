@@ -213,7 +213,7 @@
 不会。设置、聊天记录、你见过的用户和频道备份都是你电脑上的文件，位于 `%APPDATA%\TS3Client\doa-plugin`。详细信息请参阅 [PRIVACY.md](../../PRIVACY.md)。
 
 **有新版本时它会告诉我吗？**
-会，在聊天中告诉你。你可以在 **DOA Plugin › 常规选项 › 新版本** 中关闭此功能。
+会。它会显示新内容，如果你愿意，还会自动安装新版本。你可以在 **DOA Plugin › 常规选项 › 新版本** 中关闭此功能。
 
 **如何卸载？**
 在 TeamSpeak 的 **Tools › Options › Addons** 中卸载。你的数据会一直保留在上述文件夹中，直到你将其删除。
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## 许可证
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 基于 [GPL-3.0-only](../../LICENSE) 许可证的自由软件，不提供任何担保。所用库的许可证：[THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

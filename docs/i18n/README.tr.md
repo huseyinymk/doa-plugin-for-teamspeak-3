@@ -213,7 +213,7 @@ Hayır. TeamSpeak kanal şifrelerini eklentilere vermez, bu yüzden sizden yeni 
 Hayır. Ayarlar, sohbet günlüğü, gördüğünüz kişiler ve kanal yedekleri bilgisayarınızda, `%APPDATA%\TS3Client\doa-plugin` klasöründeki dosyalardır. Ayrıntılı bilgi için [PRIVACY.md](../../PRIVACY.md) dosyasına bakın.
 
 **Yeni sürümleri haber veriyor mu?**
-Evet, sohbette. Bunu **DOA Plugin › Genel Ayarlar › Yeni sürümler** altından kapatabilirsiniz.
+Evet. Yenilikleri gösterir ve isterseniz yeni sürümü kendisi kurar. Bunu **DOA Plugin › Genel Ayarlar › Yeni sürümler** altından kapatabilirsiniz.
 
 **Eklentiyi nasıl kaldırırım?**
 TeamSpeak'te **Tools › Options › Addons** altından. Verileriniz, siz silene kadar yukarıda belirtilen klasörde kalır.
@@ -246,7 +246,7 @@ aqt install-qt --outputdir third_party/qt5 windows desktop 5.15.2 win64_msvc2019
 
 ## Lisans
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) lisanslı özgür bir yazılımdır, hiçbir garanti verilmez. Kullanılan kütüphanelerin lisansları: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 
