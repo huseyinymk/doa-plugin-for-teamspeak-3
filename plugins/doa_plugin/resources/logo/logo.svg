@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 412 144" width="412" height="144" role="img" aria-labelledby="t">
+<!--
+  DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of DOA Plugin for TeamSpeak 3.
+
+  DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+  <title id="t">DOA Plugin for TeamSpeak 3</title>
+  <style>
+    .say, .lit { animation: 6s linear infinite; }
+    .d { animation-name: d; }
+    .o { animation-name: o; }
+    .a { animation-name: a; }
+    .lit { animation-name: voice; opacity: 0; transform-origin: 214px 88px; }
+    /* one hop per syllable, then about four seconds of silence */
+    @keyframes d { 0%, 5% { transform: none; animation-timing-function: cubic-bezier(.16,1,.3,1); } 7.5% { transform: translateY(-9px); animation-timing-function: cubic-bezier(.65,0,.35,1); } 12%, 100% { transform: none; } }
+    @keyframes o { 0%, 13.5% { transform: none; animation-timing-function: cubic-bezier(.16,1,.3,1); } 16% { transform: translateY(-9px); animation-timing-function: cubic-bezier(.65,0,.35,1); } 22%, 100% { transform: none; } }
+    @keyframes a { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.16,1,.3,1); } 26.5% { transform: translateY(-9px); animation-timing-function: cubic-bezier(.65,0,.35,1); } 32%, 100% { transform: none; } }
+    /* the loudness of "D - O - A" */
+    @keyframes voice {
+      0%, 4.5% { opacity: 0; transform: scale(1); }
+      6.5% { opacity: 1; transform: scale(1.24); } 8.5% { opacity: 1; transform: scale(1.05); } 10% { opacity: 1; transform: scale(1.16); }
+      12%, 13.5% { opacity: .2; transform: scale(1); }
+      15.5% { opacity: 1; transform: scale(1.38); } 18% { opacity: 1; transform: scale(1.2); } 20% { opacity: 1; transform: scale(1.32); }
+      22.5%, 24% { opacity: .2; transform: scale(1); }
+      26% { opacity: 1; transform: scale(1.26); } 28.5% { opacity: 1; transform: scale(1.08); } 30% { opacity: 1; transform: scale(1.18); }
+      33%, 100% { opacity: 0; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .say, .lit { animation: none; } }
+  </style>
+  <path class="say d" fill="#3F7CC0" fill-rule="evenodd" d="M34 28H78A60 60 0 0 1 78 148H11Q-1 148 6 139Q20 122 20 102V42A14 14 0 0 1 34 28ZM46 54V122H78A34 34 0 0 0 78 54Z"/>
+  <g class="say o">
+    <circle cx="214" cy="88" r="47" fill="none" stroke="#3F7CC0" stroke-width="26"/>
+    <circle cx="214" cy="88" r="21" fill="#EC6600"/>
+    <circle class="lit" cx="214" cy="88" r="21" fill="#FFC21F"/>
+  </g>
+  <path class="say a" fill="none" stroke="#3F7CC0" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M289 135L343 41L397 135M306 108H380"/>
+</svg>

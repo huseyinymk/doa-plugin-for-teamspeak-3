@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+<!--
+  DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of DOA Plugin for TeamSpeak 3.
+
+  DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+  <!-- yamakoglu.com's logo as it stands still (TRADEMARKS.md) -->
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#070B14"/>
+  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="15.25" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M18 16L32 34L46 16M32 34V49" stroke="#F4F6FB" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="46" r="3" fill="#22D3EE"/>
+</svg>

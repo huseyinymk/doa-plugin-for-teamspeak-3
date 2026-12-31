@@ -1,0 +1,63 @@
+# DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of DOA Plugin for TeamSpeak 3.
+#
+# DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: Feature Request
+description: Suggest something new for DOA Plugin
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have looked at the [feature list](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3#features), and DOA Plugin does not have it yet.
+          required: true
+        - label: I have searched the [existing issues](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/issues?q=is%3Aissue).
+          required: true
+        - label: It does not bypass permissions, bans, passwords or license limits of a server.
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: What do you need it for?
+      description: A situation on a server where it would help you.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: Ideas, pictures, or another plugin that does something like it.
+
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I allow what I write and attach in this issue, including my later comments, to be used, changed and published in every version of DOA Plugin, free of charge and under any license.
+          required: true

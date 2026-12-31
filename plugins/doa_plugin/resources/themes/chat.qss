@@ -1,0 +1,44 @@
+/*
+  DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of DOA Plugin for TeamSpeak 3.
+
+  DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+*/
+a { color: {{Link}}; }
+
+.TextMessage_UserLink, .TextMessage_ChannelLink, .TextMessage_ServerLink, .TextMessage_OfflineLink { color: {{Link}}; font-weight: bold; text-decoration: none; }
+.TextMessage_HostName { color: {{MutedText}}; font-weight: bold; }
+.TextMessage_Text { color: {{Text}}; }
+.TextMessage_Time { color: {{MutedText}}; font-weight: normal; }
+
+.TextMessage_Normal, .TextMessage_Connected, .TextMessage_Disconnected,
+.TextMessage_ClientConnected, .TextMessage_ClientDisconnected, .TextMessage_ClientJoined, .TextMessage_ClientLeft, .TextMessage_ClientSwitched,
+.TextMessage_ChannelCreated, .TextMessage_ChannelDeleted, .TextMessage_ChannelEdited, .TextMessage_ChannelMoved, .TextMessage_ServerEdited,
+.TextMessage_GroupAssigned, .TextMessage_GroupRevoked,
+.TextMessage_TalkPowerAssigned, .TextMessage_TalkPowerRevoked, .TextMessage_TalkPowerRequested { color: {{MutedText}}; }
+
+.TextMessage_Welcome, .TextMessage_HostMsg, .TextMessage_HostMessage, .TextMessage_Poke { color: {{Good}}; }
+.TextMessage_ClientDropped, .TextMessage_ClientKicked, .TextMessage_ClientBanned { color: {{Bad}}; }
+.TextMessage_ServerError { color: {{Bad}}; font-weight: bold; }
+.TextMessage_BeginHistory, .TextMessage_EndHistory { color: {{DisabledText}}; font-style: italic; }
+
+.InfoFrame_Title .TextMessage_UserLink, .InfoFrame_Title .TextMessage_ChannelLink, .InfoFrame_Title .TextMessage_ServerLink { color: {{BrightText}}; font-weight: normal; }
+.InfoFrame_Title .InfoFrame_CustomNick { color: {{Link}}; }
+.Highlight, .InfoFrame_Table td.Highlight { color: {{Link}}; }
+.Important, .InfoFrame_Table td.Important { color: {{Bad}}; }
+.Active, .InfoFrame_Table td.Active { color: {{Good}}; }
+.Inactive, .InfoFrame_Table td.Inactive { color: {{MutedText}}; }

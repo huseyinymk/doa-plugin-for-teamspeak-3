@@ -1,0 +1,8 @@
+/build/
+/out/
+.vs/
+*.user
+CMakeUserPresets.json
+/third_party/qt5/
+/third_party/qt5-download/
+/.local/

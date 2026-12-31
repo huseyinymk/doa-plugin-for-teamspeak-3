@@ -1,0 +1,48 @@
+// DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+//
+// This file is part of DOA Plugin for TeamSpeak 3.
+//
+// DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, version 3.
+//
+// DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: GPL-3.0-only
+// The details Windows shows about the plugin file (Properties > Details).
+#pragma code_page(65001)  // this file is UTF-8
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @_version_numbers@
+PRODUCTVERSION @_version_numbers@
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"  // US English, Unicode
+        BEGIN
+            VALUE "CompanyName", "@PLUGIN_AUTHOR@"
+            VALUE "FileDescription", "@PLUGIN_NAME@"
+            VALUE "FileVersion", "@PLUGIN_VERSION@"
+            VALUE "InternalName", "@target@"
+            VALUE "LegalCopyright", "Copyright (C) 2026 @PLUGIN_AUTHOR@. License: GPL-3.0-only"
+            VALUE "OriginalFilename", "@target@_@PLUGIN_PLATFORM@.dll"
+            VALUE "ProductName", "@PLUGIN_NAME@"
+            VALUE "ProductVersion", "@PLUGIN_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,98 @@
+# DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of DOA Plugin for TeamSpeak 3.
+#
+# DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: Bug Report
+description: Something in DOA Plugin does not work
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have the [latest version](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/releases/latest) of DOA Plugin.
+          required: true
+        - label: I have read the [FAQ](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3#faq). An action that fails because I lack the permission on that server is not a bug.
+          required: true
+        - label: I have searched the [existing issues](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/issues?q=is%3Aissue).
+          required: true
+        - label: This is not a security problem. Those are [reported privately](https://github.com/huseyinymk/doa-plugin-for-teamspeak-3/blob/main/SECURITY.md).
+          required: true
+
+  - type: input
+    id: doa_version
+    attributes:
+      label: DOA Plugin version
+      description: DOA Plugin › General Options, under About.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: teamspeak_version
+    attributes:
+      label: TeamSpeak version
+      description: Help › About TeamSpeak 3.
+      placeholder: e.g. 3.6.2
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? If TeamSpeak crashed, say so.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Right-click a channel
+        2. Choose DOA Plugin › ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log (if available)
+      description: >-
+        The lines around that time from the newest file in %APPDATA%\TS3Client\doa-plugin\logs. Issues are public: remove
+        nicknames, channel names and server addresses first.
+      render: text
+
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I allow what I write and attach in this issue, including my later comments, to be used, changed and published in every version of DOA Plugin, free of charge and under any license.
+          required: true

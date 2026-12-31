@@ -1,0 +1,4 @@
+# Every file stays byte for byte as it is: the SDK of TeamSpeak has CRLF line ends, our own files have LF.
+* -text
+# Not our code: left out of the language statistics on GitHub.
+third_party/** linguist-vendored

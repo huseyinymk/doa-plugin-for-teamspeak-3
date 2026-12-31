@@ -1,0 +1,55 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<!--
+  DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of DOA Plugin for TeamSpeak 3.
+
+  DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<qresource prefix="/doa/themes">
+    <file>roles.json</file>
+    <file>theme.qss</file>
+    <file>chat.qss</file>
+    <file>gfx/check_off_disabled.svg</file>
+    <file>gfx/check_off.svg</file>
+    <file>gfx/check_on_disabled.svg</file>
+    <file>gfx/check_on.svg</file>
+    <file>gfx/check_part.svg</file>
+    <file>gfx/close_hover.svg</file>
+    <file>gfx/close.svg</file>
+    <file>gfx/down_disabled.svg</file>
+    <file>gfx/down_hover.svg</file>
+    <file>gfx/down.svg</file>
+    <file>gfx/float.svg</file>
+    <file>gfx/left_disabled.svg</file>
+    <file>gfx/left_hover.svg</file>
+    <file>gfx/left.svg</file>
+    <file>gfx/radio_off_disabled.svg</file>
+    <file>gfx/radio_off.svg</file>
+    <file>gfx/radio_on_disabled.svg</file>
+    <file>gfx/radio_on.svg</file>
+    <file>gfx/right_disabled.svg</file>
+    <file>gfx/right_hover.svg</file>
+    <file>gfx/right.svg</file>
+    <file>gfx/switch_off_disabled.svg</file>
+    <file>gfx/switch_off.svg</file>
+    <file>gfx/switch_on_disabled.svg</file>
+    <file>gfx/switch_on.svg</file>
+    <file>gfx/up_disabled.svg</file>
+    <file>gfx/up_hover.svg</file>
+    <file>gfx/up.svg</file>
+</qresource>
+</RCC>

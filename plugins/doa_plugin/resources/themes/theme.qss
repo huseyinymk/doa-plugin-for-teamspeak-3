@@ -1,0 +1,213 @@
+/*
+  DOA Plugin for TeamSpeak 3 - mass actions, protection, tools and themes
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of DOA Plugin for TeamSpeak 3.
+
+  DOA Plugin for TeamSpeak 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  DOA Plugin for TeamSpeak 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with DOA Plugin for TeamSpeak 3.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+*/
+/*
+  {{Name}} stands for a color of roles.json, "styles:images/" for the folder with this theme's icons.
+  Sizes are in em (the height of the font) where they have to grow with it: TeamSpeak does not scale pixels.
+*/
+
+/* ---- everything */
+QWidget { background-color: {{MainBackground}}; color: {{Text}}; selection-background-color: {{Accent}}; selection-color: {{AccentText}}; }
+QWidget:disabled { color: {{DisabledText}}; }
+QLabel, QCheckBox, QRadioButton, QToolBar QWidget, QStatusBar QWidget { background-color: transparent; }
+QToolTip { background-color: {{HeaderPanel}}; color: {{Text}}; border: 1px solid {{Separator}}; padding: 3px; }
+QFrame[frameShape="4"], QFrame[frameShape="5"] { color: {{Separator}}; }
+QMainWindow::separator { background-color: {{MainBackground}}; width: 4px; height: 4px; }
+QSplitter::handle { background-color: {{MainBackground}}; }
+QSplitter::handle:hover { background-color: {{Hover}}; }
+QSizeGrip { image: none; width: 0.6em; height: 0.6em; }
+
+/* ---- menus, tool bar, status bar */
+QMenuBar { background-color: {{HeaderPanel}}; color: {{Text}}; }
+QMenuBar::item { background-color: transparent; padding: 0.15em 0.35em; }
+QMenuBar::item:selected { background-color: {{Hover}}; color: {{BrightText}}; }
+QMenuBar::item:pressed { background-color: {{Selection}}; color: {{BrightText}}; }
+QMenu { background-color: {{Panel}}; color: {{Text}}; border: 1px solid {{Border}}; }
+QMenu::item { background-color: transparent; padding: 0.2em 1.4em 0.2em 0.5em; border: 1px solid transparent; }
+QMenu::item:selected { background-color: {{Selection}}; color: {{BrightText}}; }
+QMenu::item:disabled { color: {{DisabledText}}; }
+QMenu::icon { left: 0.2em; }
+QMenu::separator { background-color: {{Separator}}; height: 1px; margin: 3px 0px; }
+QMenu::right-arrow { image: url(styles:images/right.svg); width: 0.6em; height: 0.6em; right: 0.3em; }
+QMenu::indicator { width: 0.8em; height: 0.8em; left: 0.35em; }
+QMenu::indicator:non-exclusive:checked { image: url(styles:images/check_on.svg); }
+QMenu::indicator:non-exclusive:unchecked { image: url(styles:images/check_off.svg); }
+QMenu::indicator:exclusive:checked { image: url(styles:images/radio_on.svg); }
+QMenu::indicator:exclusive:unchecked { image: url(styles:images/radio_off.svg); }
+QToolBar { background-color: {{MainBackground}}; border: none; spacing: 2px; }
+QToolBar::separator { background-color: {{Separator}}; width: 1px; margin: 4px; }
+QStatusBar { background-color: {{MainBackground}}; color: {{Text}}; }
+QStatusBar::item { border: none; }
+
+/* ---- buttons */
+QPushButton { background-color: {{ButtonBackground}}; color: {{Text}}; border: 1px solid {{Border}}; border-radius: 3px; padding: 0.2em 0.6em; }
+QPushButton:hover { background-color: {{Selection}}; color: {{BrightText}}; }
+QPushButton:pressed, QPushButton:checked { background-color: {{Pressed}}; color: {{BrightText}}; }
+QPushButton:checked { border-color: {{Accent}}; }
+QPushButton:focus { border-color: {{Accent}}; }
+QPushButton:disabled { background-color: {{MainBackground}}; color: {{DisabledText}}; border-color: {{ButtonBackground}}; }
+QPushButton::menu-indicator { image: url(styles:images/down.svg); width: 0.6em; height: 0.6em; subcontrol-origin: padding; subcontrol-position: center right; right: 0.2em; }
+QDialogButtonBox QPushButton { background-color: {{Accent}}; color: {{AccentText}}; border-color: {{Accent}}; font-weight: bold; }
+QDialogButtonBox QPushButton:hover { background-color: {{AccentHover}}; color: {{AccentText}}; }
+QDialogButtonBox QPushButton:pressed { background-color: {{AccentHover}}; color: {{AccentText}}; border-color: {{BrightText}}; }
+QDialogButtonBox QPushButton:focus { border-color: {{BrightText}}; }
+QDialogButtonBox QPushButton:disabled { background-color: {{ButtonBackground}}; color: {{DisabledText}}; border-color: {{ButtonBackground}}; }
+QToolButton { background-color: transparent; color: {{Text}}; border: 1px solid transparent; border-radius: 3px; padding: 2px; }
+QToolButton:hover { background-color: {{Hover}}; }
+QToolButton:pressed, QToolButton:checked, QToolButton:open { background-color: {{Pressed}}; border-color: {{Border}}; }
+QToolButton[popupMode="1"] { padding-right: 0.6em; }
+QToolButton::menu-button { border: none; width: 0.5em; }
+QToolButton::menu-arrow { image: url(styles:images/down.svg); width: 0.5em; height: 0.5em; }
+QToolButton::menu-indicator { image: none; }
+
+/* ---- fields */
+QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox, QComboBox { background-color: {{InputBackground}}; color: {{Text}}; border: 1px solid {{Border}}; border-radius: 3px; padding: 0.15em 0.2em; }
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QAbstractSpinBox:focus, QComboBox:focus { border-color: {{Accent}}; }
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QAbstractSpinBox:disabled, QComboBox:disabled { background-color: {{MainBackground}}; color: {{DisabledText}}; border-color: {{ButtonBackground}}; }
+QAbstractItemView QLineEdit, QComboBox QLineEdit, QAbstractSpinBox QLineEdit { border: none; border-radius: 0px; padding: 0px; background-color: {{InputBackground}}; }
+QComboBox { padding-right: 1em; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right; width: 0.9em; border: none; }
+QComboBox::down-arrow { image: url(styles:images/down.svg); width: 0.65em; height: 0.65em; }
+QComboBox::down-arrow:hover { image: url(styles:images/down_hover.svg); }
+QComboBox::down-arrow:disabled { image: url(styles:images/down_disabled.svg); }
+QComboBox QAbstractItemView { background-color: {{Panel}}; color: {{Text}}; border: 1px solid {{Border}}; selection-background-color: {{Selection}}; selection-color: {{BrightText}}; }
+QAbstractSpinBox { padding-right: 1em; }
+QAbstractSpinBox::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 0.9em; border: none; background-color: transparent; }
+QAbstractSpinBox::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 0.9em; border: none; background-color: transparent; }
+QAbstractSpinBox::up-arrow { image: url(styles:images/up.svg); width: 0.55em; height: 0.55em; }
+QAbstractSpinBox::up-arrow:hover { image: url(styles:images/up_hover.svg); }
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off { image: url(styles:images/up_disabled.svg); }
+QAbstractSpinBox::down-arrow { image: url(styles:images/down.svg); width: 0.55em; height: 0.55em; }
+QAbstractSpinBox::down-arrow:hover { image: url(styles:images/down_hover.svg); }
+QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off { image: url(styles:images/down_disabled.svg); }
+
+/* ---- switches and radio buttons */
+QCheckBox, QRadioButton { spacing: 0.4em; }
+QCheckBox::indicator, QGroupBox::indicator { width: 1.3em; height: 0.8em; }
+QCheckBox::indicator:checked, QGroupBox::indicator:checked { image: url(styles:images/switch_on.svg); }
+QCheckBox::indicator:unchecked, QGroupBox::indicator:unchecked { image: url(styles:images/switch_off.svg); }
+QCheckBox::indicator:checked:disabled, QGroupBox::indicator:checked:disabled { image: url(styles:images/switch_on_disabled.svg); }
+QCheckBox::indicator:unchecked:disabled, QGroupBox::indicator:unchecked:disabled { image: url(styles:images/switch_off_disabled.svg); }
+QRadioButton::indicator { width: 0.75em; height: 0.75em; }
+QRadioButton::indicator:checked { image: url(styles:images/radio_on.svg); }
+QRadioButton::indicator:unchecked { image: url(styles:images/radio_off.svg); }
+QRadioButton::indicator:checked:disabled { image: url(styles:images/radio_on_disabled.svg); }
+QRadioButton::indicator:unchecked:disabled { image: url(styles:images/radio_off_disabled.svg); }
+QAbstractItemView::indicator { width: 0.75em; height: 0.75em; }
+QAbstractItemView::indicator:checked { image: url(styles:images/check_on.svg); }
+QAbstractItemView::indicator:unchecked { image: url(styles:images/check_off.svg); }
+QAbstractItemView::indicator:indeterminate { image: url(styles:images/check_part.svg); }
+QAbstractItemView::indicator:checked:disabled { image: url(styles:images/check_on_disabled.svg); }
+QAbstractItemView::indicator:unchecked:disabled { image: url(styles:images/check_off_disabled.svg); }
+
+/* ---- groups and tabs */
+QGroupBox { border: 1px solid {{Separator}}; border-radius: 4px; margin-top: 0.55em; padding-top: 0.6em; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 0.4em; padding: 0px 0.2em; }
+QTabWidget::pane { border: none; }
+QTabBar { background-color: transparent; qproperty-drawBase: 0; }
+QTabBar::tab { background-color: {{ButtonBackground}}; color: {{Text}}; border: none; border-top: 2px solid transparent; padding: 0.2em 0.4em; margin-right: 1px; }
+QTabBar::tab:bottom { border-top: none; border-bottom: 2px solid transparent; }
+QTabBar::tab:hover { background-color: {{Hover}}; color: {{BrightText}}; }
+QTabBar::tab:selected { background-color: {{Panel}}; color: {{BrightText}}; border-color: {{Accent}}; }
+QTabBar::tab:disabled { color: {{DisabledText}}; }
+QTabBar::close-button { image: url(styles:images/close.svg); width: 0.7em; height: 0.7em; }
+QTabBar::close-button:hover { image: url(styles:images/close_hover.svg); }
+QTabBar QToolButton { background-color: {{MainBackground}}; border-radius: 0px; }
+QTabBar QToolButton::left-arrow { image: url(styles:images/left.svg); }
+QTabBar QToolButton::left-arrow:hover { image: url(styles:images/left_hover.svg); }
+QTabBar QToolButton::left-arrow:disabled { image: url(styles:images/left_disabled.svg); }
+QTabBar QToolButton::right-arrow { image: url(styles:images/right.svg); }
+QTabBar QToolButton::right-arrow:hover { image: url(styles:images/right_hover.svg); }
+QTabBar QToolButton::right-arrow:disabled { image: url(styles:images/right_disabled.svg); }
+
+QToolBox::tab { background-color: {{ButtonBackground}}; color: {{Text}}; border: 1px solid {{Border}}; border-radius: 3px; }
+QToolBox::tab:selected { background-color: {{Pressed}}; color: {{BrightText}}; }
+
+/* ---- lists, trees and tables */
+QAbstractItemView { background-color: {{Panel}}; alternate-background-color: {{AlternateRow}}; color: {{Text}}; border: 1px solid {{Border}}; gridline-color: {{Separator}};
+    selection-background-color: {{Selection}}; selection-color: {{BrightText}}; outline: none; }
+QAbstractItemView:disabled { color: {{DisabledText}}; }
+QAbstractItemView::item:hover { background-color: {{Hover}}; }
+QAbstractItemView::item:selected { background-color: {{Selection}}; color: {{BrightText}}; }
+QListWidget#pages::item:disabled { color: {{MutedText}}; }  /* the group headings of DOA's settings */
+QTreeView::branch { background-color: transparent; }
+QTreeView::branch:has-children:closed { image: url(styles:images/right.svg); }
+QTreeView::branch:has-children:open { image: url(styles:images/down.svg); }
+QTreeView::branch:has-children:closed:hover { image: url(styles:images/right_hover.svg); }
+QTreeView::branch:has-children:open:hover { image: url(styles:images/down_hover.svg); }
+QHeaderView { background-color: {{HeaderPanel}}; border: none; }
+QHeaderView::section { background-color: {{HeaderPanel}}; color: {{Text}}; border: none; border-right: 1px solid {{Separator}}; padding: 0.15em 0.3em; }
+QHeaderView::section:hover { background-color: {{Hover}}; }
+QHeaderView::up-arrow { image: url(styles:images/up.svg); width: 0.5em; height: 0.5em; subcontrol-position: center right; right: 0.2em; }
+QHeaderView::down-arrow { image: url(styles:images/down.svg); width: 0.5em; height: 0.5em; subcontrol-position: center right; right: 0.2em; }
+QTableCornerButton::section { background-color: {{HeaderPanel}}; border: none; }
+
+/* ---- scroll bars, sliders, progress */
+QAbstractScrollArea::corner { background-color: transparent; }
+QScrollBar { background-color: {{Panel}}; border: none; }
+QScrollBar:vertical { width: 0.45em; }
+QScrollBar:horizontal { height: 0.45em; }
+QScrollBar::handle { background-color: {{ScrollHandle}}; border-radius: 3px; margin: 1px; }
+QScrollBar::handle:vertical { min-height: 1.2em; }
+QScrollBar::handle:horizontal { min-width: 1.2em; }
+QScrollBar::handle:hover, QScrollBar::handle:pressed { background-color: {{SwitchOff}}; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0px; height: 0px; border: none; }
+QScrollBar::add-page, QScrollBar::sub-page { background-color: transparent; }
+QSlider { background-color: transparent; }
+QSlider::groove:horizontal { background-color: {{ScrollHandle}}; height: 4px; border-radius: 2px; }
+QSlider::groove:vertical { background-color: {{ScrollHandle}}; width: 4px; border-radius: 2px; }
+QSlider::sub-page:horizontal, QSlider::add-page:vertical { background-color: {{Accent}}; border-radius: 2px; }
+QSlider::sub-page:disabled, QSlider::add-page:disabled { background-color: {{ScrollHandle}}; }
+QSlider::handle { background-color: {{Text}}; width: 0.5em; height: 0.5em; border-radius: 0.25em; }
+QSlider::handle:horizontal { margin: -0.2em 0px; }
+QSlider::handle:vertical { margin: 0px -0.2em; }
+QSlider::handle:hover { background-color: {{BrightText}}; }
+QSlider::handle:disabled { background-color: {{SwitchDisabled}}; }
+QProgressBar { background-color: {{InputBackground}}; color: {{Text}}; border: 1px solid {{Border}}; border-radius: 3px; text-align: center; }
+QProgressBar::chunk { background-color: {{Accent}}; }
+QDockWidget { titlebar-close-icon: url(styles:images/close.svg); titlebar-normal-icon: url(styles:images/float.svg); }
+QDockWidget::title { background-color: {{HeaderPanel}}; padding: 0.2em; }
+QCalendarWidget QToolButton { background-color: {{HeaderPanel}}; }
+QCalendarWidget QWidget { alternate-background-color: {{HeaderPanel}}; }
+
+/* ---- TeamSpeak's own windows (names from its styles/default.qss and its widgets) */
+QTreeView#ServerTreeView { border: none; alternate-background-color: transparent; qproperty-rootIsDecorated: false; }
+QTextEdit#InfoFrame, QTextEdit#ChatTab { background-color: {{Panel}}; border: none; }
+QTextEdit#ChatLineEdit { background-color: {{InputBackground}}; padding: 0px; }
+QTabBar ImprovedTabBarCloseButton { background-color: transparent; border: none; padding: 0px; min-width: 0.9em; min-height: 0.9em; image: url(styles:images/close.svg); qproperty-iconSize: 1px 1px; }
+QTabBar ImprovedTabBarCloseButton:hover { background-color: transparent; image: url(styles:images/close_hover.svg); }
+HotkeyTableWidget::item { background-color: {{Panel}}; }  /* TeamSpeak paints some of its rows light grey */
+HotkeyTableWidget::item:selected { background-color: {{Selection}}; }
+QTextEdit#ChatLineEdit[helpTextVisible="true"] { color: {{MutedText}}; }
+QTextEdit#ChatLineEdit[helpTextVisible="false"] { color: {{Text}}; }
+QWidget#HeadlineLabel { background-color: {{HeaderPanel}}; border-radius: 3px; }
+QLabel#OptionsHeadlineTitleLabel { font: bold 18px 'TeamSpeak 2020'; color: {{Text}}; }
+QLabel#OptionsHeadlineDescriptionLabel { color: {{MutedText}}; }
+QLabel#appNameLabel { font: bold 32px 'TeamSpeak 2020'; text-transform: lowercase; color: {{Link}}; }
+QLabel#NewsLeftLabel { padding-right: 6px; }
+QLabel#bookmarksBanner, QLabel#identitiesBanner, QLabel#accountLoginBanner, QLabel#accountCreateBanner { background-color: {{HeaderPanel}}; color: {{MutedText}}; border-radius: 3px; padding-left: 6px;
+    font-weight: bold; qproperty-minimumSize: 0px 32px; }
+QLabel#accountLoginBanner, QLabel#accountCreateBanner { qproperty-minimumSize: 420px 32px; }
+QTableView#clientsTableView, QTableView#banTableView { qproperty-alternatingRowColors: true; }
+com--teamspeak--ui--ServerIntegrationsWidget QWidget#ExistingServerIntegration, com--teamspeak--ui--ServerIntegrationsWidget QWidget#AvailableServerIntegration,
+com--teamspeak--ui--ServerIntegrationsWidget com--teamspeak--ui--IntegrationResponseWidget, com--teamspeak--ui--ServerIntegrationsWidget com--teamspeak--ui--IntegrationBubble,
+com--teamspeak--ui--IntegrationBubbleEditable QComboBox#IntegrationBubbleEditableComboBox { background-color: {{ButtonBackground}}; border: 1px solid {{Separator}}; border-radius: 3px; }
+com--teamspeak--ui--ServerIntegrationsWidget com--teamspeak--ui--ErrorIndicator { background-color: {{Bad}}; border-radius: 3px; }
+com--teamspeak--ui--ErrorIndicator QLabel#IntegrationErrorIndicatorLabel { color: {{Pressed}}; font-weight: bold; }
